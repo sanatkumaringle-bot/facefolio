@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import {
+  type FirestoreSettings,
   doc,
   getDocFromServer,
   getFirestore,
@@ -10,15 +11,19 @@ import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 
-// Pass the provisioned Enterprise database ID explicitly and force long-polling
-// so WebChannel streaming never stalls behind proxies or sandboxed iframes.
+// Pass the provisioned Enterprise database ID explicitly and force XHR long-polling
+// (disabling fetch ReadableStream mode) so WebChannel never stalls behind proxies,
+// strict networks, or sandboxed iframes.
+const firestoreSettings = {
+  experimentalForceLongPolling: true,
+  useFetchStreams: false,
+} as FirestoreSettings & { useFetchStreams?: boolean };
+
 export const db = (() => {
   try {
     return initializeFirestore(
       app,
-      {
-        experimentalForceLongPolling: true,
-      },
+      firestoreSettings,
       firebaseConfig.firestoreDatabaseId
     );
   } catch {
