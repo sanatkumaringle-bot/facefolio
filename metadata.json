@@ -1,0 +1,6 @@
+{
+  "name": "FaceFolio — Editorial Photo Delivery for Indian Photographers",
+  "description": "AI selfie photo delivery, Google Drive sync, album proofing, and UPI print checkout for Indian wedding photography studios.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

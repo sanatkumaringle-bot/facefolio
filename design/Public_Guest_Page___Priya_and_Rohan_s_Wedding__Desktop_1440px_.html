@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya and Rohan&#39;s Wedding — FaceFolio Guest Page (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3fb9a93f1e7d2f75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#5B5BD6',
+        'brand-violet': '#8B87F0',
+        'brand-indigo-tint': '#EEEDFC',
+        'brand-gold': '#C9A66B',
+        'on-brand-gold': '#2A2733',
+        'blush-rose': '#F6E3E0',
+        'on-blush-rose': '#2A2733',
+        'success': '#4CAF7D',
+        'on-success': '#173324',
+        'warning': '#E59A3C',
+        'on-warning': '#2A2733',
+        'light-primary': '#5B5BD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEEDFC',
+        'light-on-primary-container': '#24227A',
+        'light-secondary': '#504DB8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEEDFC',
+        'light-on-secondary-container': '#24227A',
+        'light-tertiary': '#8C6932',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F6E3E0',
+        'light-on-tertiary-container': '#2A2733',
+        'light-error': '#E5675F',
+        'light-on-error': '#292632',
+        'light-error-container': '#F6E3E0',
+        'light-on-error-container': '#6B221D',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#2A2733',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#F3EFEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F5F1',
+        'light-surface-container': '#F3EFEA',
+        'light-surface-container-high': '#EDE8E2',
+        'light-surface-container-highest': '#EAE5DF',
+        'light-on-surface': '#2A2733',
+        'light-surface-variant': '#EEEDFC',
+        'light-on-surface-variant': '#6B6672',
+        'light-outline': '#8C8693',
+        'light-outline-variant': '#EAE5DF',
+        'light-inverse-surface': '#2A2733',
+        'light-inverse-on-surface': '#FBF9F6',
+        'light-inverse-primary': '#EEEDFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gallery-gap': '8px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'desktop-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '200ms',
+        'sheet-enter': '280ms',
+        'sheet-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'sheet-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen bg-light-background pb-28 flex flex-col">
+
+    <!-- Frosted Top Navbar -->
+    <header class="sticky top-0 z-30 h-16 px-desktop-margin bg-light-surface-bright/75 backdrop-blur-xl border-b border-light-outline-variant/50 flex items-center justify-between">
+      <div class="max-w-[1360px] w-full mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQFaLxy7tfWr_NU2SxgCPN_zjtqtJMDdEQhQEseLHcroYrWpshBpp9UlnYV1InvpHJ_ItRQbwpGJs-NfsWZl_V95e5b65yDYA-R17-s6l3PoJm_CdcRk-u8ORX7qC8RosFon1RBACxeClea9LndaeCcSQ5s0NYYMrIl9w-Zhpy_yaYFziLlgnCumcCCXu7GVKqXtQR_FcTYzDJ-WogCotIr1xO-SrF7vKFrruMvF6EXm4VcJmfWmE5rm4qcHuf0Q" alt="Aarav Studio Logo" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="db3d30c584c81c7d===../../images/avatar_photographer_1.jpg">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Aarav Studio</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Pune • Verified Wedding Photographer</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container">Powered by FaceFolio</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Bright Cover Photo & Event Hero -->
+    <section class="relative">
+      <div class="relative h-[440px] w-full overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdLkDODfKW2qruaUmf3YDNFxPHTzLsX4WM_wcL-M3ej6wJ6UqW7RtizoIR-_WYZpFWSlzAqPgGFjWh6RsMiyYAxs9faAxzleFdfSkYf2Ywhm7gwGQc5hxt0xAmvc9yRbjSOjwfA1MNX1x00O_H8Nxt2dZbPZaynuabYWXq1WiWt58Mezafv9PayzXttsFBcHVfEKH5JTNrk9LzUE6AoCl3mxj7lx_jn6B5piWuKU4dC2dFVhkUcWI4_JR0lw" alt="Priya and Rohan&#39;s Wedding Cover" class="w-full h-full object-cover object-center" data-stitch-original-src="9f25c658df736263===../../images/hero_sharma_wedding.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-light-background via-light-background/25 to-transparent"></div>
+      </div>
+
+      <div class="max-w-[1360px] mx-auto px-desktop-margin -mt-16 relative z-10">
+        <div class="rounded-xl bg-light-surface-container-lowest/90 backdrop-blur-xl border border-light-outline-variant/60 p-gutter-xl shadow-lg shadow-brand-indigo/5 flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md self-start px-gutter-md py-1 rounded-full bg-blush-rose text-on-blush-rose border border-brand-gold/30">18 Nov 2026 • Pune</span>
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">
+              Priya and Rohan&#39;s Wedding
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Your selfie is used only to find your photos and deleted right after
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="desktopHeroFindBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[52px] px-gutter-xl rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-lg shadow-brand-indigo/25 hover:-translate-y-0.5 active:scale-[0.98] transition-transform duration-state-change inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">face</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Find My Photos</span>
+            </button>
+
+            <button id="desktopViewGalleryBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[52px] px-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container active:scale-[0.98] transition-transform duration-state-change inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View Full Gallery</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 12-Column Content: 5-Step Flow Left (5 Cols) + Results Masonry Gallery Right (7 Cols) -->
+    <main class="max-w-[1360px] w-full mx-auto px-desktop-margin mt-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left 5 Cols: Clean Light 5-Step Verification Flow -->
+      <section aria-label="Guest Selfie Lookup Flow" class="col-span-5 flex flex-col gap-gutter-md sticky top-24">
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Verification steps">
+          <button type="button" data-dstep-btn="consent" aria-selected="false" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">1. Consent</span>
+          </button>
+          <button type="button" data-dstep-btn="otp" aria-selected="false" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2. WhatsApp OTP</span>
+          </button>
+          <button type="button" data-dstep-btn="selfie" aria-selected="true" class="px-gutter-md py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3. Selfie</span>
+          </button>
+          <button type="button" data-dstep-btn="scanning" aria-selected="false" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">4. Finding</span>
+          </button>
+          <button type="button" data-dstep-btn="results" aria-selected="false" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">5. Results</span>
+          </button>
+        </div>
+
+        <!-- Step 1: Consent -->
+        <div id="dstep-consent" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Privacy Consent</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Your selfie is used only to find your photos and deleted right after.</p>
+          </div>
+          <label class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex items-start gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 w-5 h-5 rounded text-brand-indigo border-light-outline-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">I consent to ephemeral face matching for Priya and Rohan&#39;s Wedding gallery.</span>
+          </label>
+          <button type="button" data-dnext="otp" class="w-full min-h-[48px] rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to WhatsApp OTP</span>
+          </button>
+        </div>
+
+        <!-- Step 2: WhatsApp OTP -->
+        <div id="dstep-otp" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">WhatsApp OTP</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums mt-gutter-xs">Enter the 4-digit code sent to +91 98204 51920</p>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <input type="text" maxlength="1" value="4" aria-label="OTP digit 1" class="h-14 text-center rounded-lg bg-light-surface-container-low border border-light-primary font-title text-title-lg text-light-on-surface tabular-nums">
+            <input type="text" maxlength="1" value="8" aria-label="OTP digit 2" class="h-14 text-center rounded-lg bg-light-surface-container-low border border-light-primary font-title text-title-lg text-light-on-surface tabular-nums">
+            <input type="text" maxlength="1" value="2" aria-label="OTP digit 3" class="h-14 text-center rounded-lg bg-light-surface-container-low border border-light-primary font-title text-title-lg text-light-on-surface tabular-nums">
+            <input type="text" maxlength="1" value="9" aria-label="OTP digit 4" class="h-14 text-center rounded-lg bg-light-surface-container-low border border-light-primary font-title text-title-lg text-light-on-surface tabular-nums">
+          </div>
+          <button type="button" data-dnext="selfie" class="w-full min-h-[48px] rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Verify &amp; Open Selfie Guide</span>
+          </button>
+        </div>
+
+        <!-- Step 3: Selfie Capture with Soft Glowing Oval Guide (Default Active) -->
+        <div id="dstep-selfie" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col items-center gap-gutter-lg">
+          <div class="text-center">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Center your face in the oval</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Light, airy capture • Deleted immediately after scan</p>
+          </div>
+
+          <div class="relative w-full h-72 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-light-primary-container/35 via-transparent to-blush-rose/30 pointer-events-none"></div>
+            <div class="relative w-44 h-56 rounded-full border-2 border-brand-indigo shadow-xl shadow-brand-violet/35 bg-light-surface-bright/70 backdrop-blur-sm flex flex-col items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-display-lg text-light-primary" aria-hidden="true">face</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-1 rounded-full bg-light-primary-container text-light-on-primary-container">Align face</span>
+            </div>
+          </div>
+
+          <button type="button" data-dnext="scanning" class="w-full min-h-[48px] rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Capture Selfie</span>
+          </button>
+        </div>
+
+        <!-- Step 4: Finding your photos... -->
+        <div id="dstep-scanning" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-light-primary-container flex items-center justify-center shadow-md shadow-brand-indigo/15">
+            <span class="material-symbols-outlined text-headline-lg text-light-primary animate-spin" aria-hidden="true">progress_activity</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Finding your photos...</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums mt-gutter-xs">Matching across 3,100 wedding photos</p>
+          </div>
+          <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-brand-indigo to-brand-violet"></div>
+          </div>
+          <button type="button" data-dnext="results" class="min-h-[44px] px-gutter-lg rounded-full bg-light-primary-container text-light-on-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Show 42 Matched Photos</span>
+          </button>
+        </div>
+
+        <!-- Step 5: Match Complete -->
+        <div id="dstep-results" hidden class="rounded-xl bg-success/10 border border-success/30 p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-success" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">check_circle</span>
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-success tabular-nums">42 photos found</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Selfie deleted. Unlock 4K originals via UPI anytime.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 7 Cols: Results Masonry Gallery (8px gap, watermarked previews, gold lock badges) -->
+      <section aria-label="Matched Results Masonry Gallery" class="col-span-7 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Your Wedding Moments</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">42 matched photos • Watermarked previews • Gold lock unlocks 4K via UPI</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-1.5 rounded-full bg-blush-rose text-on-blush-rose border border-brand-gold/40">₹1,499 Unlock All</span>
+        </div>
+
+        <!-- 3-Column Masonry Grid (8px gap) -->
+        <div class="grid grid-cols-3 gap-gallery-gap items-start">
+          <div class="flex flex-col gap-gallery-gap">
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanp3DemDE0vxiaGZsv9oUphv4UsZtm0fwTZUx44tXjvV6uwPJYhKfvpBSUB8kUtT-OX6KutKPKOFf2-VRhlGmgW0xFXQ6W1qa58OmMH1TYkZdvFVRWNfZZ5iPGw4YaI1crok0roUJriSZkx7Jp_lpyU8OHPpUCzOQ02iUXegbD4c828iBrlzRGweHpJY1rOmEG8Wp_KV5dPqKgDvJRM9QN4dQ3B6X8US70s5yhsVCHbiXFXgAUHkmsYzjrHTcI8it" alt="Bridal portrait watermarked" class="w-full h-72 object-cover" data-stitch-original-src="723b891bf310e559===../../images/wedding_bridal_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4a76O8Sp9j-3Ihd1HuG6JgZwD2Y3bNLk9OWZLz2soK7A4-MS9oN_aO845ZLMdnSFexCirJaXxWxJVvH_JQWlrKaRwcYIrCBwnJJhgo3lHNGsyrCRUQCa6llCzxjpqu7mnCgSfwyageGWfAYvg5caDe0RkgR9I_5ogJb-hW-nrEb8m5y1J0GV4gft200nF1QK3Aw3LkaZUIyA0nZX4KL6B4v1RKTrAhc000_57K9ZACUHQxtDa8FAvdavZF_nVVq2N" alt="Couple portrait locked 4K" class="w-full h-48 object-cover" data-stitch-original-src="0c13e6bb6dbab52d===../../images/ratnagiri_couple_travel.jpg">
+              <span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-brand-gold text-on-brand-gold shadow-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Unlock 4K</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+          </div>
+
+          <div class="flex flex-col gap-gallery-gap">
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKFddEQZvsXnvFBY2-kMG3DL-dVxBOfSuXnHk2bzDBZpeu37GjBMwQDH7dOckugWqFlzPtAb6xwHN977GKBrTFenVT9IaFwjyywMC7WJhbtYqwefwKriZq74kb3inHfztwKVhVDWqQeCaddmMDOGPtCdX_24Nli8w70LZd6sEuyuEQvKxQQz9eEOnA7aj1NaETBnyaNG5ttRlOCGmsxP7i8DDh0BK4RPHqf8Wq8gN0cXfDa88naGuZlEEPymc2" alt="Haldi candid locked 4K" class="w-full h-52 object-cover" data-stitch-original-src="531b2ca88b3e72fe===../../images/wedding_haldi_candid.jpg">
+              <span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-brand-gold text-on-brand-gold shadow-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Unlock 4K</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSN5SBjc8YD3EaY0EPh2iBAPRhnMUZbjF3F764whjHms-ENbkVM1-VJ42qhhEc6ewYuCfYugwDbPg8YX5B0xfuHPzL5xGNEiuQIw2V-asc1LtkE-e4qYN5cgqr3c1hLMcsGz2xX-fzUFPoiuJBWlk7_8eJKma0_SlbCYkROMGEppZrprdXZlDiW7VPXk4WKwd4ADy_BVqIY0ZDhoJbLTbVhUQxdWpdrRxjDiO-gjSbyiLyOfMOkR7TZjOZdEQK5w" alt="Sangeet dance watermarked" class="w-full h-64 object-cover" data-stitch-original-src="c5fb62fa65bec9b6===../../images/wedding_sangeet_dance.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+          </div>
+
+          <div class="flex flex-col gap-gallery-gap">
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf--3qM491lGGhuxUjNAJj3I-7QW4NLT4I_uVr7Azvmi6e0QoSqj9PT9SXa2ua3BgiKjTnBMvH67IpUPOL3YC2jkqKO0WyKs6gv3g0pOODFSuRWErHvIwQ5rdNQK58Zete63VGO_nqiY8o_1MprNUbaQDDJVqeSA6FdWHJscgczsCrY3inhPC8GgpQYUj3mqgE1L1PeFx9ktRgm6g7ocDHzS42mEH8XFsQgcebFee9OsB6c8ec5wMxNSv1sEm4g-n_YC4" alt="Baraat celebration watermarked" class="w-full h-64 object-cover" data-stitch-original-src="718e8eed76efb4bf===../../images/wedding_baraat_celebration.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+            <article class="relative rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdLkDODfKW2qruaUmf3YDNFxPHTzLsX4WM_wcL-M3ej6wJ6UqW7RtizoIR-_WYZpFWSlzAqPgGFjWh6RsMiyYAxs9faAxzleFdfSkYf2Ywhm7gwGQc5hxt0xAmvc9yRbjSOjwfA1MNX1x00O_H8Nxt2dZbPZaynuabYWXq1WiWt58Mezafv9PayzXttsFBcHVfEKH5JTNrk9LzUE6AoCl3mxj7lx_jn6B5piWuKU4dC2dFVhkUcWI4_JR0lw" alt="Couple portrait locked 4K" class="w-full h-52 object-cover object-top" data-stitch-original-src="9f25c658df736263===../../images/hero_sharma_wedding.jpg">
+              <span class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-brand-gold text-on-brand-gold shadow-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Unlock 4K</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-bright/85 backdrop-blur-sm text-light-on-surface">Aarav Studio</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating White "Download all" Bar -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-xl px-gutter-md">
+      <div class="rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-xl border border-light-outline-variant/80 px-gutter-lg py-gutter-sm shadow-xl shadow-brand-indigo/15 flex items-center justify-between gap-gutter-lg">
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">42 Matched Photos Ready</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unlock all 4K originals via UPI • ₹1,499 + 18% GST</p>
+        </div>
+        <button type="button" class="min-h-[48px] px-gutter-lg rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md inline-flex items-center gap-gutter-xs shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Download all</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const steps = ['consent', 'otp', 'selfie', 'scanning', 'results'];
+      const buttons = document.querySelectorAll('[data-dstep-btn]');
+      const nextButtons = document.querySelectorAll('[data-dnext]');
+
+      function showStep(target) {
+        steps.forEach((s) => {
+          const panel = document.getElementById('dstep-' + s);
+          if (panel) panel.hidden = s !== target;
+        });
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-dstep-btn') === target;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'px-gutter-md py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30';
+          } else {
+            btn.className = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant';
+          }
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => showStep(btn.getAttribute('data-dstep-btn')));
+      });
+      nextButtons.forEach((btn) => {
+        btn.addEventListener('click', () => showStep(btn.getAttribute('data-dnext')));
+      });
+
+      document.getElementById('desktopHeroFindBtn').addEventListener('click', () => showStep('consent'));
+      document.getElementById('desktopViewGalleryBtn').addEventListener('click', () => showStep('results'));
+    })();
+  </script>
+
+
+</body></html>

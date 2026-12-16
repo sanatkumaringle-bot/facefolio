@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-indigo: #5B5BD6;
+  --color-brand-violet: #8B87F0;
+  --color-brand-indigo-tint: #EEEDFC;
+  --color-brand-gold: #C9A66B;
+  --color-on-brand-gold: #2A2733;
+  --color-blush-rose: #F6E3E0;
+  --color-on-blush-rose: #2A2733;
+  --color-success: #4CAF7D;
+  --color-on-success: #173324;
+  --color-warning: #E59A3C;
+  --color-on-warning: #2A2733;
+
+  --color-light-primary: #5B5BD6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EEEDFC;
+  --color-light-on-primary-container: #24227A;
+  --color-light-secondary: #504DB8;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EEEDFC;
+  --color-light-on-secondary-container: #24227A;
+  --color-light-tertiary: #8C6932;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #F6E3E0;
+  --color-light-on-tertiary-container: #2A2733;
+  --color-light-error: #E5675F;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #F6E3E0;
+  --color-light-on-error-container: #6B221D;
+
+  --color-light-background: #FBF9F6;
+  --color-light-on-background: #2A2733;
+  --color-light-surface: #FBF9F6;
+  --color-light-surface-dim: #F3EFEA;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8F5F1;
+  --color-light-surface-container: #F3EFEA;
+  --color-light-surface-container-high: #EDE8E2;
+  --color-light-surface-container-highest: #EAE5DF;
+  --color-light-on-surface: #2A2733;
+  --color-light-surface-variant: #EEEDFC;
+  --color-light-on-surface-variant: #6B6672;
+  --color-light-outline: #8C8693;
+  --color-light-outline-variant: #EAE5DF;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --shadow-editorial-sm: 0 4px 20px -4px rgba(42, 39, 51, 0.06);
+  --shadow-editorial-md: 0 12px 36px -8px rgba(42, 39, 51, 0.08);
+  --shadow-editorial-lg: 0 24px 60px -16px rgba(91, 91, 214, 0.14);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: #FBF9F6;
+    color: #2A2733;
+  }
+
+  body {
+    background-color: #FBF9F6;
+    color: #2A2733;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer utilities {
+  .shadow-editorial-sm {
+    box-shadow: var(--shadow-editorial-sm);
+  }
+  .shadow-editorial-md {
+    box-shadow: var(--shadow-editorial-md);
+  }
+  .shadow-editorial-lg {
+    box-shadow: var(--shadow-editorial-lg);
+  }
+  .bg-indigo-gradient {
+    background-image: linear-gradient(135deg, #5B5BD6 0%, #8B87F0 100%);
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #F3EFEA;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}

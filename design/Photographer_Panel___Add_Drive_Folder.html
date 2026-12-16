@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event: Add Drive Folder — FaceFolio Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3fb9a93f1e7d2f75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#5B5BD6',
+        'brand-violet': '#8B87F0',
+        'brand-indigo-tint': '#EEEDFC',
+        'brand-gold': '#C9A66B',
+        'on-brand-gold': '#2A2733',
+        'blush-rose': '#F6E3E0',
+        'on-blush-rose': '#2A2733',
+        'success': '#4CAF7D',
+        'on-success': '#173324',
+        'warning': '#E59A3C',
+        'on-warning': '#2A2733',
+        'light-primary': '#5B5BD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEEDFC',
+        'light-on-primary-container': '#24227A',
+        'light-secondary': '#504DB8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEEDFC',
+        'light-on-secondary-container': '#24227A',
+        'light-tertiary': '#8C6932',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F6E3E0',
+        'light-on-tertiary-container': '#2A2733',
+        'light-error': '#E5675F',
+        'light-on-error': '#292632',
+        'light-error-container': '#F6E3E0',
+        'light-on-error-container': '#6B221D',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#2A2733',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#F3EFEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F5F1',
+        'light-surface-container': '#F3EFEA',
+        'light-surface-container-high': '#EDE8E2',
+        'light-surface-container-highest': '#EAE5DF',
+        'light-on-surface': '#2A2733',
+        'light-surface-variant': '#EEEDFC',
+        'light-on-surface-variant': '#6B6672',
+        'light-outline': '#8C8693',
+        'light-outline-variant': '#EAE5DF',
+        'light-inverse-surface': '#2A2733',
+        'light-inverse-on-surface': '#FBF9F6',
+        'light-inverse-primary': '#EEEDFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gallery-gap': '8px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'desktop-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '200ms',
+        'sheet-enter': '280ms',
+        'sheet-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'sheet-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Persistent Light Sidebar -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-lg sticky top-0 self-start">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-gradient-to-br from-light-secondary to-brand-indigo flex items-center justify-center shadow-sm shadow-brand-indigo/20">
+              <span class="material-symbols-outlined text-title-lg text-light-on-primary" aria-hidden="true">photo_camera</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">FaceFolio</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">Studio</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Studio Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#events" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Events</span>
+          </a>
+          <a href="#create-event" aria-current="page" class="min-h-[44px] px-gutter-md rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Create Event</span>
+          </a>
+          <a href="#proofing" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome_mosaic</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Album Proofing</span>
+          </a>
+          <a href="#invoices" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Invoices &amp; UPI</span>
+          </a>
+          <a href="#contracts" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contracts</span>
+          </a>
+          <a href="#settings" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Studio Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Studio Profile Footer -->
+      <div class="pt-gutter-lg border-t border-light-outline-variant/60 flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cloud Archive</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">36%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full w-1/3 rounded-full bg-gradient-to-r from-light-secondary to-brand-indigo"></div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1.8 TB of 5 TB used</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQFaLxy7tfWr_NU2SxgCPN_zjtqtJMDdEQhQEseLHcroYrWpshBpp9UlnYV1InvpHJ_ItRQbwpGJs-NfsWZl_V95e5b65yDYA-R17-s6l3PoJm_CdcRk-u8ORX7qC8RosFon1RBACxeClea9LndaeCcSQ5s0NYYMrIl9w-Zhpy_yaYFziLlgnCumcCCXu7GVKqXtQR_FcTYzDJ-WogCotIr1xO-SrF7vKFrruMvF6EXm4VcJmfWmE5rm4qcHuf0Q" alt="Aarav Kulkarni" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="db3d30c584c81c7d===../../images/avatar_photographer_1.jpg">
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Aarav Studio</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Pune • GST Verified</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Frosted Glass Top Header -->
+      <header class="sticky top-0 z-30 h-16 px-desktop-margin bg-light-surface-bright/75 backdrop-blur-xl border-b border-light-outline-variant/50 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Create Event</h1>
+          <span class="text-light-outline-variant">/</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sharma Wedding — Priya &amp; Rohan</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Quick search</span>
+            <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant">Ctrl K</kbd>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[40px] px-gutter-md rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md shadow-brand-indigo/20 hover:-translate-y-0.5 active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Event</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-desktop-margin max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Stepper Header -->
+        <section aria-label="Event Creation Steps" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm">
+          <div class="grid grid-cols-4 gap-gutter-md items-center">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-success/15 text-on-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg text-success" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-success">Step 1 • Done</p>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Event Details</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary flex items-center justify-center shrink-0 shadow-sm shadow-brand-indigo/25">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Step 2 • Active</p>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface font-semibold truncate">Add Drive Folder</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 3</p>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">AI Face Scan</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 4</p>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">Guest Page &amp; Publish</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary 12-Col Grid -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 7 Cols: Drive Link Input, Live Validation, & 6-Photo Preview Strip -->
+          <section class="col-span-7 flex flex-col gap-gutter-lg">
+
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Connect your Google Drive folder</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Keep your existing edited JPEGs or 4K exports in Google Drive. FaceFolio indexes faces in-memory without duplicating your storage.
+                </p>
+              </div>
+
+              <!-- Large Input + Connect Folder Button -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="driveFolderInput" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Google Drive Folder Link</label>
+                <div class="flex items-stretch gap-gutter-sm">
+                  <div class="relative flex-1">
+                    <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">link</span>
+                    <input id="driveFolderInput" type="url" value="https://drive.google.com/drive/folders/1Aarav_SharmaWedding_Pune_4K" placeholder="Paste your Google Drive folder link" class="w-full min-h-[52px] pl-12 pr-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:bg-light-surface-container-lowest transition-colors duration-state-change">
+                  </div>
+                  <button id="connectFolderBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[52px] px-gutter-lg rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md shadow-brand-indigo/25 hover:-translate-y-0.5 active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center justify-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Connect Folder</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Validation States (Interactive Switcher + All 3 States Clearly Represented) -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Live link validation</span>
+                  <div class="inline-flex items-center gap-gutter-xs" role="group" aria-label="Preview validation state">
+                    <button type="button" data-state-btn="checking" class="px-gutter-sm py-1 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Checking</span>
+                    </button>
+                    <button type="button" data-state-btn="success" aria-pressed="true" class="px-gutter-sm py-1 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 transition-colors">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Success</span>
+                    </button>
+                    <button type="button" data-state-btn="error" class="px-gutter-sm py-1 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Error</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- State 1: Checking Link -->
+                <div id="validationChecking" hidden class="p-gutter-md rounded-lg bg-light-primary-container/60 border border-light-primary/25 flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary animate-spin" aria-hidden="true">progress_activity</span>
+                  <div class="flex-1">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Checking link…</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verifying Drive folder permissions and counting high-resolution photos.</p>
+                  </div>
+                </div>
+
+                <!-- State 2: Success (Active Default) -->
+                <div id="validationSuccess" class="p-gutter-md rounded-lg bg-success/10 border border-success/35 flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-success" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-success font-semibold tabular-nums">Folder connected, 3,100 photos found</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Subfolders detected: Haldi (640), Sangeet (920), Wedding &amp; Baraat (1,540)</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-success/30 text-on-success shrink-0">Viewer OK</span>
+                </div>
+
+                <!-- State 3: Error -->
+                <div id="validationError" hidden class="p-gutter-md rounded-lg bg-light-error-container/70 border border-light-error/40 flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-on-error-container" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">error</span>
+                    <div>
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-error-container font-semibold">This folder is private. Change sharing to Anyone with the link</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-error-container">Update Google Drive permissions to Viewer, then click Connect Folder again.</p>
+                    </div>
+                  </div>
+                  <button type="button" class="px-gutter-sm py-1.5 rounded-md bg-light-surface-container-lowest border border-light-error/30 text-light-on-error-container shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Retry</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 6-Photo Thumbnail Preview Strip -->
+              <div class="pt-gutter-md border-t border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Previewing first 6 photos from folder</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6 of 3,100 items</span>
+                </div>
+
+                <div class="grid grid-cols-6 gap-gutter-sm">
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdLkDODfKW2qruaUmf3YDNFxPHTzLsX4WM_wcL-M3ej6wJ6UqW7RtizoIR-_WYZpFWSlzAqPgGFjWh6RsMiyYAxs9faAxzleFdfSkYf2Ywhm7gwGQc5hxt0xAmvc9yRbjSOjwfA1MNX1x00O_H8Nxt2dZbPZaynuabYWXq1WiWt58Mezafv9PayzXttsFBcHVfEKH5JTNrk9LzUE6AoCl3mxj7lx_jn6B5piWuKU4dC2dFVhkUcWI4_JR0lw" alt="IMG_4012 Sharma Wedding" class="w-full h-full object-cover" data-stitch-original-src="9f25c658df736263===../../images/hero_sharma_wedding.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4012</span>
+                    </div>
+                  </div>
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanp3DemDE0vxiaGZsv9oUphv4UsZtm0fwTZUx44tXjvV6uwPJYhKfvpBSUB8kUtT-OX6KutKPKOFf2-VRhlGmgW0xFXQ6W1qa58OmMH1TYkZdvFVRWNfZZ5iPGw4YaI1crok0roUJriSZkx7Jp_lpyU8OHPpUCzOQ02iUXegbD4c828iBrlzRGweHpJY1rOmEG8Wp_KV5dPqKgDvJRM9QN4dQ3B6X8US70s5yhsVCHbiXFXgAUHkmsYzjrHTcI8it" alt="IMG_4018 Bridal Portrait" class="w-full h-full object-cover" data-stitch-original-src="723b891bf310e559===../../images/wedding_bridal_portrait.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4018</span>
+                    </div>
+                  </div>
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKFddEQZvsXnvFBY2-kMG3DL-dVxBOfSuXnHk2bzDBZpeu37GjBMwQDH7dOckugWqFlzPtAb6xwHN977GKBrTFenVT9IaFwjyywMC7WJhbtYqwefwKriZq74kb3inHfztwKVhVDWqQeCaddmMDOGPtCdX_24Nli8w70LZd6sEuyuEQvKxQQz9eEOnA7aj1NaETBnyaNG5ttRlOCGmsxP7i8DDh0BK4RPHqf8Wq8gN0cXfDa88naGuZlEEPymc2" alt="IMG_4025 Haldi Candid" class="w-full h-full object-cover" data-stitch-original-src="531b2ca88b3e72fe===../../images/wedding_haldi_candid.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4025</span>
+                    </div>
+                  </div>
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSN5SBjc8YD3EaY0EPh2iBAPRhnMUZbjF3F764whjHms-ENbkVM1-VJ42qhhEc6ewYuCfYugwDbPg8YX5B0xfuHPzL5xGNEiuQIw2V-asc1LtkE-e4qYN5cgqr3c1hLMcsGz2xX-fzUFPoiuJBWlk7_8eJKma0_SlbCYkROMGEppZrprdXZlDiW7VPXk4WKwd4ADy_BVqIY0ZDhoJbLTbVhUQxdWpdrRxjDiO-gjSbyiLyOfMOkR7TZjOZdEQK5w" alt="IMG_4031 Sangeet Dance" class="w-full h-full object-cover" data-stitch-original-src="c5fb62fa65bec9b6===../../images/wedding_sangeet_dance.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4031</span>
+                    </div>
+                  </div>
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf--3qM491lGGhuxUjNAJj3I-7QW4NLT4I_uVr7Azvmi6e0QoSqj9PT9SXa2ua3BgiKjTnBMvH67IpUPOL3YC2jkqKO0WyKs6gv3g0pOODFSuRWErHvIwQ5rdNQK58Zete63VGO_nqiY8o_1MprNUbaQDDJVqeSA6FdWHJscgczsCrY3inhPC8GgpQYUj3mqgE1L1PeFx9ktRgm6g7ocDHzS42mEH8XFsQgcebFee9OsB6c8ec5wMxNSv1sEm4g-n_YC4" alt="IMG_4044 Baraat" class="w-full h-full object-cover" data-stitch-original-src="718e8eed76efb4bf===../../images/wedding_baraat_celebration.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4044</span>
+                    </div>
+                  </div>
+                  <div class="group relative aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant/50">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4a76O8Sp9j-3Ihd1HuG6JgZwD2Y3bNLk9OWZLz2soK7A4-MS9oN_aO845ZLMdnSFexCirJaXxWxJVvH_JQWlrKaRwcYIrCBwnJJhgo3lHNGsyrCRUQCa6llCzxjpqu7mnCgSfwyageGWfAYvg5caDe0RkgR9I_5ogJb-hW-nrEb8m5y1J0GV4gft200nF1QK3Aw3LkaZUIyA0nZX4KL6B4v1RKTrAhc000_57K9ZACUHQxtDa8FAvdavZF_nVVq2N" alt="IMG_4059 Couple Portrait" class="w-full h-full object-cover" data-stitch-original-src="0c13e6bb6dbab52d===../../images/ratnagiri_couple_travel.jpg">
+                    <div class="absolute inset-x-0 bottom-0 bg-light-surface-bright/85 backdrop-blur-sm px-1.5 py-0.5">
+                      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface block truncate">IMG_4059</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer Navigation Actions -->
+              <div class="pt-gutter-md border-t border-light-outline-variant/60 flex items-center justify-between">
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Details</span>
+                </button>
+                <button type="button" class="min-h-[44px] px-gutter-lg rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md shadow-brand-indigo/20 hover:-translate-y-0.5 transition-transform duration-state-change inline-flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Start AI Face Scan</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Right 5 Cols: 3-Step Help Card with Light Editorial Illustration -->
+          <aside class="col-span-5 flex flex-col gap-gutter-lg">
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to share from Google Drive</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-blush-rose text-on-blush-rose border border-brand-gold/30">30 sec setup</span>
+              </div>
+
+              <!-- Small Light-Toned Illustration -->
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-md flex items-center justify-center">
+                <svg viewBox="0 0 320 116" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Three-step Google Drive sharing illustration">
+                  <!-- Card 1: Folder -->
+                  <rect x="10" y="16" width="84" height="84" rx="14" fill="#FFFFFF" stroke="#EAE5DF" stroke-width="1.5"></rect>
+                  <path d="M34 44C34 40.6863 36.6863 38 40 38H48L52 43H66C69.3137 43 72 45.6863 72 49V67C72 70.3137 69.3137 73 66 73H40C36.6863 73 34 70.3137 34 67V44Z" fill="#EEEDFC" stroke="#5B5BD6" stroke-width="1.75"></path>
+                  <text x="52" y="90" text-anchor="middle" fill="#6B6672" font-family="Inter, sans-serif" font-size="10" font-weight="500">1. Drive Folder</text>
+
+                  <!-- Connector 1 -->
+                  <path d="M98 58H114" stroke="#C9A66B" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                  <circle cx="116" cy="58" r="2.5" fill="#C9A66B"></circle>
+
+                  <!-- Card 2: Anyone with link -->
+                  <rect x="120" y="16" width="84" height="84" rx="14" fill="#FFFFFF" stroke="#EAE5DF" stroke-width="1.5"></rect>
+                  <circle cx="162" cy="50" r="13" fill="#F6E3E0" stroke="#C9A66B" stroke-width="1.5"></circle>
+                  <path d="M156 50H168M162 44C164.5 47 164.5 53 162 56M162 44C159.5 47 159.5 53 162 56" stroke="#2A2733" stroke-width="1.4" stroke-linecap="round"></path>
+                  <rect x="140" y="67" width="44" height="12" rx="6" fill="#EEEDFC"></rect>
+                  <text x="162" y="76" text-anchor="middle" fill="#24227A" font-family="Inter, sans-serif" font-size="8" font-weight="600">Viewer</text>
+                  <text x="162" y="92" text-anchor="middle" fill="#6B6672" font-family="Inter, sans-serif" font-size="10" font-weight="500">2. Share Link</text>
+
+                  <!-- Connector 2 -->
+                  <path d="M208 58H222" stroke="#C9A66B" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                  <circle cx="224" cy="58" r="2.5" fill="#C9A66B"></circle>
+
+                  <!-- Card 3: FaceFolio Sync -->
+                  <rect x="228" y="16" width="84" height="84" rx="14" fill="#EEEDFC" stroke="#5B5BD6" stroke-opacity="0.35" stroke-width="1.5"></rect>
+                  <circle cx="270" cy="53" r="15" fill="#5B5BD6"></circle>
+                  <path d="M263.5 53.5L268 58L277 48.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <text x="270" y="90" text-anchor="middle" fill="#24227A" font-family="Inter, sans-serif" font-size="10" font-weight="600">3. Paste &amp; Sync</text>
+                </svg>
+              </div>
+
+              <!-- Exact 3-Step Instructions -->
+              <ol class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1</span>
+                  </span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    1. Open your folder in Drive
+                  </p>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2</span>
+                  </span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    2. Click Share and set Anyone with the link: Viewer
+                  </p>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+                  </span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    3. Paste the link here
+                  </p>
+                </li>
+              </ol>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-brand-gold shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Read-only access: FaceFolio never edits, deletes, or moves files inside your Google Drive.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-state-btn]');
+      const panels = {
+        checking: document.getElementById('validationChecking'),
+        success: document.getElementById('validationSuccess'),
+        error: document.getElementById('validationError'),
+      };
+
+      function setState(state) {
+        Object.keys(panels).forEach((key) => {
+          panels[key].hidden = key !== state;
+        });
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'px-gutter-sm py-1 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 transition-colors';
+          } else {
+            btn.className = 'px-gutter-sm py-1 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors';
+          }
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setState(btn.getAttribute('data-state-btn'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

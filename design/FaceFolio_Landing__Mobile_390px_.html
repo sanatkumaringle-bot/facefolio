@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceFolio — Mobile Landing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3fb9a93f1e7d2f75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#5B5BD6',
+        'brand-violet': '#8B87F0',
+        'brand-indigo-tint': '#EEEDFC',
+        'brand-gold': '#C9A66B',
+        'on-brand-gold': '#2A2733',
+        'blush-rose': '#F6E3E0',
+        'on-blush-rose': '#2A2733',
+        'success': '#4CAF7D',
+        'on-success': '#173324',
+        'warning': '#E59A3C',
+        'on-warning': '#2A2733',
+        'light-primary': '#5B5BD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEEDFC',
+        'light-on-primary-container': '#24227A',
+        'light-secondary': '#504DB8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEEDFC',
+        'light-on-secondary-container': '#24227A',
+        'light-tertiary': '#8C6932',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F6E3E0',
+        'light-on-tertiary-container': '#2A2733',
+        'light-error': '#E5675F',
+        'light-on-error': '#292632',
+        'light-error-container': '#F6E3E0',
+        'light-on-error-container': '#6B221D',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#2A2733',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#F3EFEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F5F1',
+        'light-surface-container': '#F3EFEA',
+        'light-surface-container-high': '#EDE8E2',
+        'light-surface-container-highest': '#EAE5DF',
+        'light-on-surface': '#2A2733',
+        'light-surface-variant': '#EEEDFC',
+        'light-on-surface-variant': '#6B6672',
+        'light-outline': '#8C8693',
+        'light-outline-variant': '#EAE5DF',
+        'light-inverse-surface': '#2A2733',
+        'light-inverse-on-surface': '#FBF9F6',
+        'light-inverse-primary': '#EEEDFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gallery-gap': '8px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'desktop-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '200ms',
+        'sheet-enter': '280ms',
+        'sheet-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'sheet-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface relative">
+
+    <!-- 1. Sticky Frosted-Glass Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-light-surface-bright/70 border-b border-light-outline-variant px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="#" class="flex items-center gap-gutter-xs shrink-0">
+        <div class="w-9 h-9 rounded-md bg-gradient-to-br from-brand-indigo to-brand-violet flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md">FaceFolio</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="#pricing" class="min-h-[40px] px-gutter-md rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary inline-flex items-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Start Free</span>
+        </a>
+        <button type="button" onclick="document.getElementById(&#39;mobileMenuSheet&#39;).showModal()" aria-label="Open navigation menu" class="w-12 h-12 rounded-full inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Light Airy Hero -->
+      <section class="relative overflow-hidden bg-light-surface px-page-margin py-gutter-xl">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-indigo-tint/50 via-light-surface to-blush-rose/30 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-blush-rose text-on-blush-rose border border-brand-gold/30">
+            <span class="material-symbols-outlined text-body-sm text-brand-gold" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Built for Indian Photographers</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+            Every guest finds their photos in seconds
+          </h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            AI selfie matching, 4K galleries, UPI print sales, and GST billing under your studio brand.
+          </p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="#pricing" class="min-h-[48px] rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Free</span>
+            </a>
+            <a href="#demo" class="min-h-[48px] rounded-lg bg-light-surface-bright border border-light-outline-variant text-light-on-surface inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Watch Demo</span>
+            </a>
+          </div>
+
+          <!-- Light Floating Phone Mockup Card -->
+          <div class="mt-gutter-sm rounded-xl bg-light-surface-bright/95 backdrop-blur-md border border-light-outline-variant p-gutter-md shadow-md">
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">42 Matches Found • 0.8s</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sharma Wedding</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gallery-gap">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanp3DemDE0vxiaGZsv9oUphv4UsZtm0fwTZUx44tXjvV6uwPJYhKfvpBSUB8kUtT-OX6KutKPKOFf2-VRhlGmgW0xFXQ6W1qa58OmMH1TYkZdvFVRWNfZZ5iPGw4YaI1crok0roUJriSZkx7Jp_lpyU8OHPpUCzOQ02iUXegbD4c828iBrlzRGweHpJY1rOmEG8Wp_KV5dPqKgDvJRM9QN4dQ3B6X8US70s5yhsVCHbiXFXgAUHkmsYzjrHTcI8it" alt="Match 1" class="w-full aspect-[3/4] object-cover rounded" data-stitch-original-src="723b891bf310e559===../../images/wedding_bridal_portrait.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKFddEQZvsXnvFBY2-kMG3DL-dVxBOfSuXnHk2bzDBZpeu37GjBMwQDH7dOckugWqFlzPtAb6xwHN977GKBrTFenVT9IaFwjyywMC7WJhbtYqwefwKriZq74kb3inHfztwKVhVDWqQeCaddmMDOGPtCdX_24Nli8w70LZd6sEuyuEQvKxQQz9eEOnA7aj1NaETBnyaNG5ttRlOCGmsxP7i8DDh0BK4RPHqf8Wq8gN0cXfDa88naGuZlEEPymc2" alt="Match 2" class="w-full aspect-[3/4] object-cover rounded" data-stitch-original-src="531b2ca88b3e72fe===../../images/wedding_haldi_candid.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSN5SBjc8YD3EaY0EPh2iBAPRhnMUZbjF3F764whjHms-ENbkVM1-VJ42qhhEc6ewYuCfYugwDbPg8YX5B0xfuHPzL5xGNEiuQIw2V-asc1LtkE-e4qYN5cgqr3c1hLMcsGz2xX-fzUFPoiuJBWlk7_8eJKma0_SlbCYkROMGEppZrprdXZlDiW7VPXk4WKwd4ADy_BVqIY0ZDhoJbLTbVhUQxdWpdrRxjDiO-gjSbyiLyOfMOkR7TZjOZdEQK5w" alt="Match 3" class="w-full aspect-[3/4] object-cover rounded" data-stitch-original-src="c5fb62fa65bec9b6===../../images/wedding_sangeet_dance.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Trust Strip -->
+      <section class="px-page-margin py-gutter-lg bg-light-surface-bright border-y border-light-outline-variant text-center">
+        <p data-design-text-token="label-md" class="font-label text-label-md mb-gutter-xs">Trusted by 1,000+ Indian photographers • 4.9/5</p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md text-light-on-surface-variant">
+          <span class="font-headline text-body-md">Aarav Studio</span>
+          <span class="font-headline text-body-md">Katha Films</span>
+          <span class="font-headline text-body-md">Noor Weddings</span>
+        </div>
+      </section>
+
+      <!-- 4. How It Works -->
+      <section class="px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">How it works</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">cloud_upload</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">1. Connect Google Drive</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sync edited wedding folders in one click.</p>
+            </div>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">qr_code_2</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">2. Share QR or WhatsApp</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Guests scan at the reception or tap the invite link.</p>
+            </div>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">face</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">3. Guests get their photos</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2-second selfie delivers 4K downloads.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Bento Features -->
+      <section id="features" class="px-page-margin pb-gutter-xl">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile mb-gutter-md">Studio OS Features</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mb-gutter-xs" aria-hidden="true">center_focus_strong</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Face Finder</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">99.4% selfie match.</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-brand-gold mb-gutter-xs" aria-hidden="true">qr_code_scanner</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Pay-to-Unlock</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">UPI &amp; 18% GST.</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mb-gutter-xs" aria-hidden="true">swipe</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Album Proofing</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Swipe approvals.</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mb-gutter-xs" aria-hidden="true">draw</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Contracts</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Instant e-Sign.</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mb-gutter-xs" aria-hidden="true">view_kanban</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Studio CRM</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lead to delivery.</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mb-gutter-xs" aria-hidden="true">web</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Portfolio</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Custom domain.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Interactive Selfie Demo -->
+      <section id="demo" class="px-page-margin pb-gutter-xl">
+        <div class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Try Selfie Face Finder</h2>
+          <button type="button" onclick="document.getElementById(&#39;mobileDemoResult&#39;).hidden = false" class="min-h-[48px] rounded-xl border-2 border-dashed border-light-primary/40 bg-light-primary-container/40 p-gutter-md flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tap to Match Sample Selfie</span>
+          </button>
+          <div id="mobileDemoResult" class="grid grid-cols-3 gap-gallery-gap">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanp3DemDE0vxiaGZsv9oUphv4UsZtm0fwTZUx44tXjvV6uwPJYhKfvpBSUB8kUtT-OX6KutKPKOFf2-VRhlGmgW0xFXQ6W1qa58OmMH1TYkZdvFVRWNfZZ5iPGw4YaI1crok0roUJriSZkx7Jp_lpyU8OHPpUCzOQ02iUXegbD4c828iBrlzRGweHpJY1rOmEG8Wp_KV5dPqKgDvJRM9QN4dQ3B6X8US70s5yhsVCHbiXFXgAUHkmsYzjrHTcI8it" alt="Match 1" class="w-full aspect-square object-cover rounded" data-stitch-original-src="723b891bf310e559===../../images/wedding_bridal_portrait.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKFddEQZvsXnvFBY2-kMG3DL-dVxBOfSuXnHk2bzDBZpeu37GjBMwQDH7dOckugWqFlzPtAb6xwHN977GKBrTFenVT9IaFwjyywMC7WJhbtYqwefwKriZq74kb3inHfztwKVhVDWqQeCaddmMDOGPtCdX_24Nli8w70LZd6sEuyuEQvKxQQz9eEOnA7aj1NaETBnyaNG5ttRlOCGmsxP7i8DDh0BK4RPHqf8Wq8gN0cXfDa88naGuZlEEPymc2" alt="Match 2" class="w-full aspect-square object-cover rounded" data-stitch-original-src="531b2ca88b3e72fe===../../images/wedding_haldi_candid.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4a76O8Sp9j-3Ihd1HuG6JgZwD2Y3bNLk9OWZLz2soK7A4-MS9oN_aO845ZLMdnSFexCirJaXxWxJVvH_JQWlrKaRwcYIrCBwnJJhgo3lHNGsyrCRUQCa6llCzxjpqu7mnCgSfwyageGWfAYvg5caDe0RkgR9I_5ogJb-hW-nrEb8m5y1J0GV4gft200nF1QK3Aw3LkaZUIyA0nZX4KL6B4v1RKTrAhc000_57K9ZACUHQxtDa8FAvdavZF_nVVq2N" alt="Match 3" class="w-full aspect-square object-cover rounded" data-stitch-original-src="0c13e6bb6dbab52d===../../images/ratnagiri_couple_travel.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. WhatsApp Chaos vs FaceFolio -->
+      <section class="px-page-margin pb-gutter-xl flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">WhatsApp chaos vs. FaceFolio</h2>
+        <div class="rounded-xl bg-blush-rose/50 p-gutter-md border border-light-outline-variant">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">Before: WhatsApp</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Compressed files, 2,000+ unorganized photos.</p>
+        </div>
+        <div class="rounded-xl bg-light-surface-bright p-gutter-md border border-light-primary/30">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">After: FaceFolio</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Instant selfie lookup, 4K originals, UPI paywall.</p>
+        </div>
+      </section>
+
+      <!-- 8. Pricing Cards -->
+      <section id="pricing" class="px-page-margin pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">Pricing (INR)</h2>
+          <button type="button" onclick="toggleMobileBilling()" class="min-h-[40px] px-gutter-md rounded-full bg-light-surface-bright border border-light-outline-variant">
+            <span id="mobileBillingLabel" data-design-text-token="label-sm" class="font-label text-label-sm">Monthly</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Free</h3>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">₹0</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 events • 10 GB</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border-2 border-light-primary p-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Pro</h3>
+            <p id="mobileProPrice" data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">₹1,499/mo</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">500 GB • Face AI</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Studio</h3>
+            <p id="mobileStudioPrice" data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">₹3,999/mo</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 TB • CRM + GST</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Per-Event</h3>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">₹499</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 wedding • 12 mo</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. Testimonials -->
+      <section class="px-page-margin pb-gutter-xl">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile mb-gutter-md">Photographer stories</h2>
+        <article class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md">“600 guests scanned the QR in Pune and found their portraits before dinner ended.”</p>
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQFaLxy7tfWr_NU2SxgCPN_zjtqtJMDdEQhQEseLHcroYrWpshBpp9UlnYV1InvpHJ_ItRQbwpGJs-NfsWZl_V95e5b65yDYA-R17-s6l3PoJm_CdcRk-u8ORX7qC8RosFon1RBACxeClea9LndaeCcSQ5s0NYYMrIl9w-Zhpy_yaYFziLlgnCumcCCXu7GVKqXtQR_FcTYzDJ-WogCotIr1xO-SrF7vKFrruMvF6EXm4VcJmfWmE5rm4qcHuf0Q" alt="Aarav Kulkarni" class="w-10 h-10 rounded-full object-cover" data-stitch-original-src="db3d30c584c81c7d===../../images/avatar_photographer_1.jpg">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">Aarav Kulkarni</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Aarav Studio, Pune</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 10. FAQ (DPDP Act) -->
+      <section class="px-page-margin pb-gutter-xl flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">FAQ &amp; DPDP Privacy</h2>
+        <details open class="rounded-xl bg-light-surface-bright border border-light-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md cursor-pointer">Is FaceFolio DPDP Act compliant?</summary>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Yes. Guest selfies are processed ephemerally in-memory and never stored or used for training.</p>
+        </details>
+      </section>
+
+      <!-- 11. Final Light CTA & Footer -->
+      <section class="px-page-margin pb-gutter-xl">
+        <div class="rounded-xl bg-gradient-to-br from-brand-indigo-tint via-light-surface-bright to-blush-rose border border-light-outline-variant p-gutter-lg text-center flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Deliver your next wedding with FaceFolio</h2>
+          <a href="#pricing" class="min-h-[48px] rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Free Now</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant px-page-margin py-gutter-lg text-center text-body-sm text-light-on-surface-variant">
+      © 2026 FaceFolio • Pune, India
+    </footer>
+
+    <dialog id="mobileMenuSheet" class="w-full max-w-md mb-0 mt-auto rounded-t-xl bg-light-surface-bright/95 backdrop-blur-xl p-gutter-lg">
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto mb-gutter-md"></div>
+      <nav class="flex flex-col gap-gutter-xs">
+        <a href="#features" onclick="document.getElementById(&#39;mobileMenuSheet&#39;).close()" class="min-h-[48px] px-gutter-md rounded-lg flex items-center font-label text-label-lg">Features</a>
+        <a href="#pricing" onclick="document.getElementById(&#39;mobileMenuSheet&#39;).close()" class="min-h-[48px] px-gutter-md rounded-lg flex items-center font-label text-label-lg">Pricing</a>
+        <a href="#demo" onclick="document.getElementById(&#39;mobileMenuSheet&#39;).close()" class="min-h-[48px] px-gutter-md rounded-lg flex items-center font-label text-label-lg">Live Demo</a>
+      </nav>
+    </dialog>
+
+  </div>
+
+  <script>
+    var mobileYearly = false;
+    function toggleMobileBilling() {
+      mobileYearly = !mobileYearly;
+      document.getElementById('mobileBillingLabel').textContent = mobileYearly ? 'Yearly (-20%)' : 'Monthly';
+      document.getElementById('mobileProPrice').textContent = mobileYearly ? '₹1,199/mo' : '₹1,499/mo';
+      document.getElementById('mobileStudioPrice').textContent = mobileYearly ? '₹3,199/mo' : '₹3,999/mo';
+    }
+  </script>
+
+
+</body></html>

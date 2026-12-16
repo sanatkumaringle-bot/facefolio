@@ -1,0 +1,437 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Photographer studio account or platform super admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Firebase Auth UID", "maxLength": 128 },
+        "name": { "type": "string", "description": "Display name", "maxLength": 120 },
+        "studioName": { "type": "string", "description": "Photography studio brand name", "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "description": "Verified account email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["photographer", "admin"], "description": "Account role" },
+        "plan": { "type": "string", "enum": ["starter", "free", "pro", "studio", "atelier", "per_event"], "description": "Subscription tier" },
+        "status": { "type": "string", "enum": ["active", "suspended", "pending_kyc"], "description": "Account moderation status" },
+        "city": { "type": "string", "maxLength": 80, "description": "Primary studio city" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp" }
+      },
+      "required": ["id", "name", "studioName", "email", "role", "plan", "createdAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Trusted admin role allowlist record keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Wedding or photography event managed by a studio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "coupleNames": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 40 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientPhone": { "type": "string", "maxLength": 24 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "driveFolderId": { "type": "string", "maxLength": 128 },
+        "driveLink": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "scanning", "live", "delivered"] },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentLocked": { "type": "boolean" },
+        "albumLimit": { "type": "integer" },
+        "extraPhotoPrice": { "type": "number" },
+        "paymentSchedule": { "type": "string", "maxLength": 300 },
+        "photoCount": { "type": "integer" },
+        "watermark": { "type": "boolean" },
+        "faceDeleteDate": { "type": "string", "maxLength": 40 },
+        "guestConsentText": { "type": "string", "maxLength": 500 },
+        "selectionLocked": { "type": "boolean" },
+        "selectionDeadline": { "type": "string", "maxLength": 40 },
+        "rawUnlocked": { "type": "boolean" },
+        "contractSigned": { "type": "boolean" },
+        "contractSignedAt": { "type": "string", "maxLength": 40 },
+        "lastSyncedAt": { "type": "string", "maxLength": 40 },
+        "abuseFlag": { "type": "string", "enum": ["none", "under_review", "flagged", "cleared"] },
+        "abuseReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "slug", "date", "status", "paymentLocked", "albumLimit", "watermark", "createdAt"]
+    },
+    "Photo": {
+      "title": "Photo",
+      "description": "Indexed photograph belonging to a wedding event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "driveFileId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 260 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "thumbUrl": { "type": "string", "maxLength": 500 },
+        "previewUrl": { "type": "string", "maxLength": 500 },
+        "faceCount": { "type": "integer" },
+        "blurFlag": { "type": "boolean" }
+      },
+      "required": ["id", "eventId", "ownerId", "driveFileId", "thumbUrl", "previewUrl", "faceCount", "blurFlag"]
+    },
+    "Face": {
+      "title": "Face",
+      "description": "Detected face descriptor vector and bounding box within a photo.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photoId": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "descriptor": { "type": "array" },
+        "box": { "type": "object" }
+      },
+      "required": ["id", "photoId", "eventId", "ownerId", "descriptor", "box"]
+    },
+    "GuestSearch": {
+      "title": "GuestSearch",
+      "description": "Consent and WhatsApp verification log for a guest selfie search.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "whatsapp": { "type": "string", "maxLength": 24 },
+        "consent": { "type": "boolean" },
+        "matchedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "ownerId", "whatsapp", "consent", "matchedCount", "createdAt"]
+    },
+    "GuestDownload": {
+      "title": "GuestDownload",
+      "description": "Download action log for a live guest gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "count": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "ownerId", "count", "createdAt"]
+    },
+    "Selection": {
+      "title": "Selection",
+      "description": "Client album selection, favorite toggle, and proofing comment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "photoId": { "type": "string", "maxLength": 128 },
+        "favorite": { "type": "boolean" },
+        "comment": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "eventId", "ownerId", "photoId", "favorite"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "CRM inquiry lead for an upcoming Indian wedding or shoot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "city": { "type": "string", "maxLength": 80 },
+        "eventType": { "type": "string", "maxLength": 80 },
+        "budget": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "portfolioSlug": { "type": "string", "maxLength": 120 },
+        "stage": { "type": "string", "enum": ["inquiry", "quote_sent", "advance_paid", "shoot_done", "delivered", "proposal", "booked", "lost"] }
+      },
+      "required": ["id", "ownerId", "name", "eventType", "budget", "date", "source", "stage"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "GST or non-GST studio invoice linked to an event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 60 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientPhone": { "type": "string", "maxLength": 24 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 40 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "isGst": { "type": "boolean" },
+        "gst": { "type": "number" },
+        "gstin": { "type": "string", "maxLength": 24 },
+        "total": { "type": "number" },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiMethod": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "sent", "paid", "overdue"] }
+      },
+      "required": ["id", "eventId", "ownerId", "items", "gst", "total", "status"]
+    },
+    "Portfolio": {
+      "title": "Portfolio",
+      "description": "Public photographer showcase page at /p/:studioSlug with curated events, photos, and packages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "studioSlug": { "type": "string", "maxLength": 120 },
+        "studioName": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 80 },
+        "whatsapp": { "type": "string", "maxLength": 24 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "featuredEventIds": { "type": "array" },
+        "featuredPhotos": { "type": "array" },
+        "packages": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "ownerId", "studioSlug", "studioName", "published", "featuredEventIds", "featuredPhotos", "packages"]
+    },
+    "StudioShoot": {
+      "title": "StudioShoot",
+      "description": "Scheduled wedding shoot or date hold on the studio calendar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "shootType": { "type": "string", "enum": ["wedding", "haldi", "sangeet", "prewedding", "hold"] },
+        "notes": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["id", "ownerId", "title", "date", "city", "shootType"]
+    },
+    "ClusterLabel": {
+      "title": "ClusterLabel",
+      "description": "Photographer rename or merge mapping for a detected face cluster.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "anchorFaceId": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 80 },
+        "mergedIntoAnchorId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "eventId", "ownerId", "anchorFaceId", "label", "mergedIntoAnchorId"]
+    },
+    "PublicEvent": {
+      "title": "PublicEvent",
+      "description": "PII-free public projection of a live wedding event keyed by slug.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 120 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "coupleNames": { "type": "string", "maxLength": 160 },
+        "studioName": { "type": "string", "maxLength": 160 },
+        "photographerWhatsapp": { "type": "string", "maxLength": 24 },
+        "city": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 40 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "scanning", "live", "delivered"] },
+        "paymentLocked": { "type": "boolean" },
+        "watermark": { "type": "boolean" },
+        "faceDeleteDate": { "type": "string", "maxLength": 40 },
+        "guestConsentText": { "type": "string", "maxLength": 500 },
+        "albumLimit": { "type": "integer" },
+        "extraPhotoPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "selectionLocked": { "type": "boolean" },
+        "selectionDeadline": { "type": "string", "maxLength": 40 },
+        "rawUnlocked": { "type": "boolean" },
+        "contractSigned": { "type": "boolean" },
+        "contractSignedAt": { "type": "string", "maxLength": 40 },
+        "photoCount": { "type": "integer" }
+      },
+      "required": ["id", "eventId", "ownerId", "slug", "title", "studioName", "date", "status", "paymentLocked", "watermark", "photoCount"]
+    },
+    "AdminPayment": {
+      "title": "AdminPayment",
+      "description": "Platform subscription or per-event payment transaction monitored by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studioName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 200 },
+        "plan": { "type": "string", "maxLength": 40 },
+        "amountInr": { "type": "number" },
+        "method": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["captured", "failed", "refunded"] },
+        "failureReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "studioName", "email", "plan", "amountInr", "method", "status", "createdAt"]
+    },
+    "AdminCoupon": {
+      "title": "AdminCoupon",
+      "description": "Platform discount coupon code managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 32 },
+        "discountPercent": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "code", "discountPercent", "maxUses", "usedCount", "validUntil", "active"]
+    },
+    "AdminSupportTicket": {
+      "title": "AdminSupportTicket",
+      "description": "Support inbox ticket or wrong-photo / takedown report managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["support", "wrong_photo", "takedown"] },
+        "studioName": { "type": "string", "maxLength": 160 },
+        "eventSlug": { "type": "string", "maxLength": 120 },
+        "reporterContact": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 300 },
+        "photoRef": { "type": "string", "maxLength": 160 },
+        "priority": { "type": "string", "enum": ["normal", "high"] },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "removed"] },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "category", "studioName", "subject", "priority", "status", "updatedAt"]
+    },
+    "AdminComplianceLog": {
+      "title": "AdminComplianceLog",
+      "description": "DPDP Act deletion request, consent audit, or biometric purge record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["deletion_request", "audit", "purge_schedule"] },
+        "eventTitle": { "type": "string", "maxLength": 160 },
+        "subjectContact": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 300 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "scheduled", "completed"] }
+      },
+      "required": ["id", "kind", "eventTitle", "action", "scheduledDate", "status"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Global Super Admin platform feature flags, plan overrides, and templates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "gstRate": { "type": "number" },
+        "defaultRetentionDays": { "type": "integer" },
+        "featureFlags": { "type": "object" },
+        "planCatalog": { "type": "array" },
+        "templates": { "type": "object" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "gstRate", "defaultRetentionDays", "featureFlags", "planCatalog", "templates", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles for studio photographers and platform super admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Trusted admin allowlist records."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Photography events owned by studios."
+    },
+    "/publicEvents/{slug}": {
+      "schema": { "$ref": "#/entities/PublicEvent" },
+      "description": "Public PII-free wedding event cards accessed by guests via event slug."
+    },
+    "/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/Photo" },
+      "description": "Indexed event photographs."
+    },
+    "/faces/{faceId}": {
+      "schema": { "$ref": "#/entities/Face" },
+      "description": "Face descriptors associated with indexed photos."
+    },
+    "/clusterLabels/{labelId}": {
+      "schema": { "$ref": "#/entities/ClusterLabel" },
+      "description": "Custom person names and cluster merge overrides for an event."
+    },
+    "/guestSearches/{searchId}": {
+      "schema": { "$ref": "#/entities/GuestSearch" },
+      "description": "Guest selfie search consent and WhatsApp verification logs."
+    },
+    "/guestDownloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/GuestDownload" },
+      "description": "Guest download counts per live event."
+    },
+    "/selections/{selectionId}": {
+      "schema": { "$ref": "#/entities/Selection" },
+      "description": "Client favorites and album proofing selections."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Studio CRM leads."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "GST and non-GST invoices for events."
+    },
+    "/portfolios/{studioSlug}": {
+      "schema": { "$ref": "#/entities/Portfolio" },
+      "description": "Public studio portfolio sites published at /p/:studioSlug."
+    },
+    "/studioShoots/{shootId}": {
+      "schema": { "$ref": "#/entities/StudioShoot" },
+      "description": "Scheduled wedding shoot dates and holds on the studio calendar."
+    },
+    "/adminPayments/{txId}": {
+      "schema": { "$ref": "#/entities/AdminPayment" },
+      "description": "Platform payment transactions, failed attempts, and refunds."
+    },
+    "/adminCoupons/{couponId}": {
+      "schema": { "$ref": "#/entities/AdminCoupon" },
+      "description": "Platform promotional discount coupons."
+    },
+    "/adminSupport/{ticketId}": {
+      "schema": { "$ref": "#/entities/AdminSupportTicket" },
+      "description": "Support tickets, wrong-photo reports, and takedown queue."
+    },
+    "/adminCompliance/{logId}": {
+      "schema": { "$ref": "#/entities/AdminComplianceLog" },
+      "description": "DPDP Act deletion requests and immutable audit logs."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global feature flags, plan catalog, and notification templates."
+    }
+  }
+}

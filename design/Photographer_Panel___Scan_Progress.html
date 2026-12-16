@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Progress — FaceFolio Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3fb9a93f1e7d2f75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#5B5BD6',
+        'brand-violet': '#8B87F0',
+        'brand-indigo-tint': '#EEEDFC',
+        'brand-gold': '#C9A66B',
+        'on-brand-gold': '#2A2733',
+        'blush-rose': '#F6E3E0',
+        'on-blush-rose': '#2A2733',
+        'success': '#4CAF7D',
+        'on-success': '#173324',
+        'warning': '#E59A3C',
+        'on-warning': '#2A2733',
+        'light-primary': '#5B5BD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEEDFC',
+        'light-on-primary-container': '#24227A',
+        'light-secondary': '#504DB8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEEDFC',
+        'light-on-secondary-container': '#24227A',
+        'light-tertiary': '#8C6932',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F6E3E0',
+        'light-on-tertiary-container': '#2A2733',
+        'light-error': '#E5675F',
+        'light-on-error': '#292632',
+        'light-error-container': '#F6E3E0',
+        'light-on-error-container': '#6B221D',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#2A2733',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#F3EFEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F5F1',
+        'light-surface-container': '#F3EFEA',
+        'light-surface-container-high': '#EDE8E2',
+        'light-surface-container-highest': '#EAE5DF',
+        'light-on-surface': '#2A2733',
+        'light-surface-variant': '#EEEDFC',
+        'light-on-surface-variant': '#6B6672',
+        'light-outline': '#8C8693',
+        'light-outline-variant': '#EAE5DF',
+        'light-inverse-surface': '#2A2733',
+        'light-inverse-on-surface': '#FBF9F6',
+        'light-inverse-primary': '#EEEDFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gallery-gap': '8px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'desktop-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '200ms',
+        'sheet-enter': '280ms',
+        'sheet-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'sheet-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Persistent Light Sidebar -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-lg sticky top-0 self-start">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-gradient-to-br from-light-secondary to-brand-indigo flex items-center justify-center shadow-sm shadow-brand-indigo/20">
+              <span class="material-symbols-outlined text-title-lg text-light-on-primary" aria-hidden="true">photo_camera</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">FaceFolio</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">Studio</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Studio Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#events" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Events</span>
+          </a>
+          <a href="#create-event" aria-current="page" class="min-h-[44px] px-gutter-md rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Create Event</span>
+          </a>
+          <a href="#proofing" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome_mosaic</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Album Proofing</span>
+          </a>
+          <a href="#invoices" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Invoices &amp; UPI</span>
+          </a>
+          <a href="#contracts" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contracts</span>
+          </a>
+          <a href="#settings" class="min-h-[44px] px-gutter-md rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Studio Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Studio Profile Footer -->
+      <div class="pt-gutter-lg border-t border-light-outline-variant/60 flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cloud Archive</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">36%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full w-1/3 rounded-full bg-gradient-to-r from-light-secondary to-brand-indigo"></div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1.8 TB of 5 TB used</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQFaLxy7tfWr_NU2SxgCPN_zjtqtJMDdEQhQEseLHcroYrWpshBpp9UlnYV1InvpHJ_ItRQbwpGJs-NfsWZl_V95e5b65yDYA-R17-s6l3PoJm_CdcRk-u8ORX7qC8RosFon1RBACxeClea9LndaeCcSQ5s0NYYMrIl9w-Zhpy_yaYFziLlgnCumcCCXu7GVKqXtQR_FcTYzDJ-WogCotIr1xO-SrF7vKFrruMvF6EXm4VcJmfWmE5rm4qcHuf0Q" alt="Aarav Kulkarni" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="db3d30c584c81c7d===../../images/avatar_photographer_1.jpg">
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Aarav Studio</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Pune • GST Verified</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Frosted Glass Top Header -->
+      <header class="sticky top-0 z-30 h-16 px-desktop-margin bg-light-surface-bright/75 backdrop-blur-xl border-b border-light-outline-variant/50 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Face Scan</h1>
+          <span class="text-light-outline-variant">/</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sharma Wedding — Priya &amp; Rohan</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Quick search</span>
+            <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant">Ctrl K</kbd>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[40px] px-gutter-md rounded-lg bg-gradient-to-r from-light-secondary to-brand-indigo text-light-on-primary shadow-md shadow-brand-indigo/20 hover:-translate-y-0.5 active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Event</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-desktop-margin max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Hero Progress Card -->
+        <section class="relative rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm overflow-hidden">
+          <!-- Subtle Pastel Gradient Glow -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-light-primary-container/60 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative grid grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Progress Ring -->
+            <div class="col-span-4 flex flex-col items-center justify-center p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant/50">
+              <div class="relative w-44 h-44 flex items-center justify-center">
+                <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-label="75% scan progress">
+                  <defs>
+                    <linearGradient id="scanRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5B5BD6"></stop>
+                      <stop offset="100%" stop-color="#8B87F0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="80" cy="80" r="66" fill="none" stroke="#EAE5DF" stroke-width="12"></circle>
+                  <circle cx="80" cy="80" r="66" fill="none" stroke="url(#scanRingGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="101.6"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface tabular-nums">75%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Indexing</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm tabular-nums">Estimated time left: ~4 mins</p>
+            </div>
+
+            <!-- Progress Copy, Linear Bar & Stat Chips -->
+            <div class="col-span-8 flex flex-col gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm self-start px-gutter-sm py-1 rounded-full bg-light-primary-container text-light-on-primary-container">Google Drive Sync Active</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">
+                    Scanning faces: 2,340 of 3,100 photos
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Matching guest clusters across Haldi, Sangeet, and Baraat folders for Priya &amp; Rohan.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Soft Linear Progress Bar -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-brand-indigo to-brand-violet"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2,340 processed • 760 remaining</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">~4 mins left</span>
+                </div>
+              </div>
+
+              <!-- Stat Chips -->
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+                  </div>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">4,820</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Faces found</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                  </div>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">318</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">People detected</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-blush-rose/50 border border-brand-gold/30 flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-tertiary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">blur_on</span>
+                  </div>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">23</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blurry photos flagged</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- "You can leave this page" Note -->
+              <div class="p-gutter-md rounded-lg bg-light-primary-container/55 border border-light-primary/25 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">notifications_active</span>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">You can leave this page</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Scanning continues in the background. We&#39;ll ping your WhatsApp when the guest page is ready.</p>
+                  </div>
+                </div>
+                <button type="button" class="min-h-[40px] px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Configure Guest Page</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Recently Indexed Batch Preview -->
+        <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recently indexed frames</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live face clusters detected from Sangeet &amp; Haldi uploads</p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-success px-gutter-sm py-1 rounded-full bg-success/15">DPDP Ephemeral Processing</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanp3DemDE0vxiaGZsv9oUphv4UsZtm0fwTZUx44tXjvV6uwPJYhKfvpBSUB8kUtT-OX6KutKPKOFf2-VRhlGmgW0xFXQ6W1qa58OmMH1TYkZdvFVRWNfZZ5iPGw4YaI1crok0roUJriSZkx7Jp_lpyU8OHPpUCzOQ02iUXegbD4c828iBrlzRGweHpJY1rOmEG8Wp_KV5dPqKgDvJRM9QN4dQ3B6X8US70s5yhsVCHbiXFXgAUHkmsYzjrHTcI8it" alt="Bridal portrait indexed" class="w-full h-40 object-cover rounded-md" data-stitch-original-src="723b891bf310e559===../../images/wedding_bridal_portrait.jpg">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">IMG_4102.jpg</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success/15 text-on-success tabular-nums">1 face</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKFddEQZvsXnvFBY2-kMG3DL-dVxBOfSuXnHk2bzDBZpeu37GjBMwQDH7dOckugWqFlzPtAb6xwHN977GKBrTFenVT9IaFwjyywMC7WJhbtYqwefwKriZq74kb3inHfztwKVhVDWqQeCaddmMDOGPtCdX_24Nli8w70LZd6sEuyuEQvKxQQz9eEOnA7aj1NaETBnyaNG5ttRlOCGmsxP7i8DDh0BK4RPHqf8Wq8gN0cXfDa88naGuZlEEPymc2" alt="Haldi candid indexed" class="w-full h-40 object-cover rounded-md" data-stitch-original-src="531b2ca88b3e72fe===../../images/wedding_haldi_candid.jpg">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">IMG_4118.jpg</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success/15 text-on-success tabular-nums">6 faces</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSN5SBjc8YD3EaY0EPh2iBAPRhnMUZbjF3F764whjHms-ENbkVM1-VJ42qhhEc6ewYuCfYugwDbPg8YX5B0xfuHPzL5xGNEiuQIw2V-asc1LtkE-e4qYN5cgqr3c1hLMcsGz2xX-fzUFPoiuJBWlk7_8eJKma0_SlbCYkROMGEppZrprdXZlDiW7VPXk4WKwd4ADy_BVqIY0ZDhoJbLTbVhUQxdWpdrRxjDiO-gjSbyiLyOfMOkR7TZjOZdEQK5w" alt="Sangeet dance indexed" class="w-full h-40 object-cover rounded-md" data-stitch-original-src="c5fb62fa65bec9b6===../../images/wedding_sangeet_dance.jpg">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">IMG_4134.jpg</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success/15 text-on-success tabular-nums">9 faces</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="w-full h-40 rounded-md bg-light-surface-container-high animate-pulse flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">face_retouching_natural</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">IMG_4149.jpg</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container">Scanning…</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

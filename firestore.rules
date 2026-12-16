@@ -1,0 +1,873 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sanatkumaringle@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function eventExists(eventId) {
+      return isValidId(eventId) && exists(/databases/$(database)/documents/events/$(eventId));
+    }
+
+    function isEventOwner(eventId) {
+      return isValidId(eventId) &&
+        get(/databases/$(database)/documents/events/$(eventId)).data.ownerId == request.auth.uid;
+    }
+
+    function isEventPublic(eventId) {
+      return isValidId(eventId) &&
+        get(/databases/$(database)/documents/events/$(eventId)).data.status == 'live';
+    }
+
+    function isClientAccessibleEvent(eventId) {
+      return isValidId(eventId) &&
+        get(/databases/$(database)/documents/events/$(eventId)).data.status in ['live', 'delivered'];
+    }
+
+    // Entity Validators
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['id', 'name', 'studioName', 'email', 'role', 'plan', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'name', 'studioName', 'email', 'role', 'plan', 'status', 'city', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.id == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 160 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.role in ['photographer', 'admin'] &&
+        data.plan in ['starter', 'free', 'pro', 'studio', 'atelier', 'per_event'] &&
+        (!('status' in data) || data.status in ['active', 'suspended', 'pending_kyc']) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminGrant(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == adminId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidEvent(data, eventId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'slug', 'date', 'status', 'paymentLocked', 'albumLimit', 'watermark', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'slug', 'coupleNames', 'city', 'date',
+          'clientName', 'clientPhone', 'clientEmail',
+          'driveFolderId', 'driveLink', 'status', 'coverUrl',
+          'totalAmount', 'paidAmount', 'paymentLocked', 'albumLimit',
+          'extraPhotoPrice', 'paymentSchedule', 'photoCount',
+          'watermark', 'faceDeleteDate', 'guestConsentText',
+          'selectionLocked', 'selectionDeadline', 'rawUnlocked',
+          'contractSigned', 'contractSignedAt', 'lastSyncedAt',
+          'abuseFlag', 'abuseReason', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == eventId &&
+        isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 &&
+        (!('coupleNames' in data) || (data.coupleNames is string && data.coupleNames.size() <= 160)) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 120)) &&
+        (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() <= 24)) &&
+        (!('clientEmail' in data) || (data.clientEmail is string && data.clientEmail.size() <= 200)) &&
+        (!('driveFolderId' in data) || (data.driveFolderId is string && data.driveFolderId.size() <= 128)) &&
+        (!('driveLink' in data) || (data.driveLink is string && data.driveLink.size() <= 500)) &&
+        data.status in ['draft', 'scanning', 'live', 'delivered'] &&
+        (!('coverUrl' in data) || (data.coverUrl is string && data.coverUrl.size() <= 500)) &&
+        (!('totalAmount' in data) || (data.totalAmount is number && data.totalAmount >= 0)) &&
+        (!('paidAmount' in data) || (data.paidAmount is number && data.paidAmount >= 0)) &&
+        data.paymentLocked is bool &&
+        data.albumLimit is int && data.albumLimit >= 0 && data.albumLimit <= 5000 &&
+        (!('extraPhotoPrice' in data) || (data.extraPhotoPrice is number && data.extraPhotoPrice >= 0)) &&
+        (!('paymentSchedule' in data) || (data.paymentSchedule is string && data.paymentSchedule.size() <= 300)) &&
+        (!('photoCount' in data) || (data.photoCount is int && data.photoCount >= 0 && data.photoCount <= 100000)) &&
+        data.watermark is bool &&
+        (!('faceDeleteDate' in data) || (data.faceDeleteDate is string && data.faceDeleteDate.size() <= 40)) &&
+        (!('guestConsentText' in data) || (data.guestConsentText is string && data.guestConsentText.size() <= 500)) &&
+        (!('selectionLocked' in data) || data.selectionLocked is bool) &&
+        (!('selectionDeadline' in data) || (data.selectionDeadline is string && data.selectionDeadline.size() <= 40)) &&
+        (!('rawUnlocked' in data) || data.rawUnlocked is bool) &&
+        (!('contractSigned' in data) || data.contractSigned is bool) &&
+        (!('contractSignedAt' in data) || (data.contractSignedAt is string && data.contractSignedAt.size() <= 40)) &&
+        (!('lastSyncedAt' in data) || (data.lastSyncedAt is string && data.lastSyncedAt.size() <= 40)) &&
+        (!('abuseFlag' in data) || data.abuseFlag in ['none', 'under_review', 'flagged', 'cleared']) &&
+        (!('abuseReason' in data) || (data.abuseReason is string && data.abuseReason.size() <= 300)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPhoto(data, photoId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'driveFileId', 'thumbUrl', 'previewUrl', 'faceCount', 'blurFlag']) &&
+        data.keys().hasOnly(['id', 'eventId', 'ownerId', 'driveFileId', 'name', 'mimeType', 'thumbUrl', 'previewUrl', 'faceCount', 'blurFlag']) &&
+        isValidId(data.id) &&
+        data.id == photoId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        data.driveFileId is string && data.driveFileId.size() >= 1 && data.driveFileId.size() <= 128 &&
+        (!('name' in data) || (data.name is string && data.name.size() <= 260)) &&
+        (!('mimeType' in data) || (data.mimeType is string && data.mimeType.size() <= 120)) &&
+        data.thumbUrl is string && data.thumbUrl.size() >= 1 && data.thumbUrl.size() <= 500 &&
+        data.previewUrl is string && data.previewUrl.size() >= 1 && data.previewUrl.size() <= 500 &&
+        data.faceCount is int && data.faceCount >= 0 && data.faceCount <= 200 &&
+        data.blurFlag is bool;
+    }
+
+    function isValidFace(data, faceId) {
+      return data.keys().hasAll(['id', 'photoId', 'eventId', 'ownerId', 'descriptor', 'box']) &&
+        data.keys().hasOnly(['id', 'photoId', 'eventId', 'ownerId', 'descriptor', 'box']) &&
+        isValidId(data.id) &&
+        data.id == faceId &&
+        isValidId(data.photoId) &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        data.descriptor is list && data.descriptor.size() == 128 &&
+        data.descriptor[0] is number &&
+        data.box is map &&
+        data.box.keys().hasAll(['x', 'y', 'width', 'height']) &&
+        data.box.keys().hasOnly(['x', 'y', 'width', 'height']) &&
+        data.box.x is number && data.box.y is number &&
+        data.box.width is number && data.box.height is number;
+    }
+
+    function isValidClusterLabel(data, labelId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'anchorFaceId', 'label', 'mergedIntoAnchorId']) &&
+        data.keys().hasOnly(['id', 'eventId', 'ownerId', 'anchorFaceId', 'label', 'mergedIntoAnchorId']) &&
+        isValidId(data.id) &&
+        data.id == labelId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        isValidId(data.anchorFaceId) &&
+        data.label is string && data.label.size() <= 80 &&
+        data.mergedIntoAnchorId is string && data.mergedIntoAnchorId.size() <= 128 &&
+        (data.mergedIntoAnchorId == '' || isValidId(data.mergedIntoAnchorId));
+    }
+
+    function isValidPublicEvent(data, slugId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'slug', 'title', 'studioName', 'date', 'status', 'paymentLocked', 'watermark', 'photoCount']) &&
+        data.keys().hasOnly([
+          'id', 'eventId', 'ownerId', 'slug', 'title', 'coupleNames',
+          'studioName', 'photographerWhatsapp', 'city', 'date',
+          'coverUrl', 'status', 'paymentLocked', 'watermark',
+          'faceDeleteDate', 'guestConsentText', 'albumLimit',
+          'extraPhotoPrice', 'totalAmount', 'paidAmount',
+          'selectionLocked', 'selectionDeadline', 'rawUnlocked',
+          'contractSigned', 'contractSignedAt', 'photoCount'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == slugId &&
+        data.slug == slugId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        (!('coupleNames' in data) || (data.coupleNames is string && data.coupleNames.size() <= 160)) &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 160 &&
+        (!('photographerWhatsapp' in data) || (data.photographerWhatsapp is string && data.photographerWhatsapp.size() <= 24)) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        (!('coverUrl' in data) || (data.coverUrl is string && data.coverUrl.size() <= 500)) &&
+        data.status in ['draft', 'scanning', 'live', 'delivered'] &&
+        data.paymentLocked is bool &&
+        data.watermark is bool &&
+        (!('faceDeleteDate' in data) || (data.faceDeleteDate is string && data.faceDeleteDate.size() <= 40)) &&
+        (!('guestConsentText' in data) || (data.guestConsentText is string && data.guestConsentText.size() <= 500)) &&
+        (!('albumLimit' in data) || (data.albumLimit is int && data.albumLimit >= 0 && data.albumLimit <= 5000)) &&
+        (!('extraPhotoPrice' in data) || (data.extraPhotoPrice is number && data.extraPhotoPrice >= 0)) &&
+        (!('totalAmount' in data) || (data.totalAmount is number && data.totalAmount >= 0)) &&
+        (!('paidAmount' in data) || (data.paidAmount is number && data.paidAmount >= 0)) &&
+        (!('selectionLocked' in data) || data.selectionLocked is bool) &&
+        (!('selectionDeadline' in data) || (data.selectionDeadline is string && data.selectionDeadline.size() <= 40)) &&
+        (!('rawUnlocked' in data) || data.rawUnlocked is bool) &&
+        (!('contractSigned' in data) || data.contractSigned is bool) &&
+        (!('contractSignedAt' in data) || (data.contractSignedAt is string && data.contractSignedAt.size() <= 40)) &&
+        data.photoCount is int && data.photoCount >= 0 && data.photoCount <= 100000;
+    }
+
+    function isValidGuestSearch(data, searchId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'whatsapp', 'consent', 'matchedCount', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'eventId', 'ownerId', 'whatsapp', 'consent', 'matchedCount', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.id == searchId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        data.whatsapp is string && data.whatsapp.size() >= 8 && data.whatsapp.size() <= 24 &&
+        data.consent is bool &&
+        data.matchedCount is int && data.matchedCount >= 0 && data.matchedCount <= 50000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidGuestDownload(data, downloadId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'count', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'eventId', 'ownerId', 'count', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.id == downloadId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        data.count is int && data.count >= 1 && data.count <= 5000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSelection(data, selectionId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'photoId', 'favorite']) &&
+        data.keys().hasOnly(['id', 'eventId', 'ownerId', 'photoId', 'favorite', 'comment']) &&
+        isValidId(data.id) &&
+        data.id == selectionId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        isValidId(data.photoId) &&
+        data.favorite is bool &&
+        (!('comment' in data) || (data.comment is string && data.comment.size() <= 500));
+    }
+
+    function isValidLead(data, leadId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'eventType', 'budget', 'date', 'source', 'stage']) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'phone', 'city', 'eventType',
+          'budget', 'date', 'source', 'notes', 'portfolioSlug', 'stage'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == leadId &&
+        isValidId(data.ownerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 24)) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        data.eventType is string && data.eventType.size() >= 1 && data.eventType.size() <= 80 &&
+        data.budget is number && data.budget >= 0 &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        data.source is string && data.source.size() >= 1 && data.source.size() <= 80 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('portfolioSlug' in data) || (data.portfolioSlug is string && data.portfolioSlug.size() <= 120)) &&
+        data.stage in ['inquiry', 'quote_sent', 'advance_paid', 'shoot_done', 'delivered', 'proposal', 'booked', 'lost'];
+    }
+
+    function isValidInvoice(data, invoiceId) {
+      return data.keys().hasAll(['id', 'eventId', 'ownerId', 'items', 'gst', 'total', 'status']) &&
+        data.keys().hasOnly([
+          'id', 'invoiceNumber', 'eventId', 'eventTitle', 'clientName',
+          'clientPhone', 'ownerId', 'date', 'items', 'subtotal',
+          'isGst', 'gst', 'gstin', 'total', 'upiId', 'upiMethod',
+          'notes', 'status'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == invoiceId &&
+        isValidId(data.eventId) &&
+        isValidId(data.ownerId) &&
+        (!('invoiceNumber' in data) || (data.invoiceNumber is string && data.invoiceNumber.size() <= 60)) &&
+        (!('eventTitle' in data) || (data.eventTitle is string && data.eventTitle.size() <= 160)) &&
+        (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 120)) &&
+        (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() <= 24)) &&
+        (!('date' in data) || (data.date is string && data.date.size() <= 40)) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 50 &&
+        data.items[0] is map &&
+        (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0)) &&
+        (!('isGst' in data) || data.isGst is bool) &&
+        data.gst is number && data.gst >= 0 &&
+        (!('gstin' in data) || (data.gstin is string && data.gstin.size() <= 24)) &&
+        data.total is number && data.total >= 0 &&
+        (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 120)) &&
+        (!('upiMethod' in data) || (data.upiMethod is string && data.upiMethod.size() <= 80)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.status in ['draft', 'sent', 'paid', 'overdue'];
+    }
+
+    function isValidPortfolio(data, studioSlug) {
+      return data.keys().hasAll(['id', 'ownerId', 'studioSlug', 'studioName', 'published', 'featuredEventIds', 'featuredPhotos', 'packages']) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'studioSlug', 'studioName', 'tagline',
+          'city', 'whatsapp', 'bio', 'coverUrl', 'published',
+          'featuredEventIds', 'featuredPhotos', 'packages', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == studioSlug &&
+        data.studioSlug == studioSlug &&
+        isValidId(data.ownerId) &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 160 &&
+        (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 200)) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        (!('whatsapp' in data) || (data.whatsapp is string && data.whatsapp.size() <= 24)) &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 1000)) &&
+        (!('coverUrl' in data) || (data.coverUrl is string && data.coverUrl.size() <= 500)) &&
+        data.published is bool &&
+        data.featuredEventIds is list && data.featuredEventIds.size() <= 20 &&
+        (data.featuredEventIds.size() == 0 || data.featuredEventIds[0] is string) &&
+        data.featuredPhotos is list && data.featuredPhotos.size() <= 30 &&
+        (data.featuredPhotos.size() == 0 || data.featuredPhotos[0] is map) &&
+        data.packages is list && data.packages.size() <= 6 &&
+        (data.packages.size() == 0 || data.packages[0] is map) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
+    }
+
+    function isValidStudioShoot(data, shootId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'date', 'city', 'shootType']) &&
+        data.keys().hasOnly(['id', 'ownerId', 'title', 'date', 'city', 'shootType', 'notes']) &&
+        isValidId(data.id) &&
+        data.id == shootId &&
+        isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        data.city is string && data.city.size() <= 80 &&
+        data.shootType in ['wedding', 'haldi', 'sangeet', 'prewedding', 'hold'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 400));
+    }
+
+    function isValidAdminPayment(data, txId) {
+      return data.keys().hasAll(['id', 'studioName', 'email', 'plan', 'amountInr', 'method', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'studioName', 'email', 'plan', 'amountInr', 'method', 'status', 'failureReason', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.id == txId &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 160 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.plan is string && data.plan.size() >= 1 && data.plan.size() <= 40 &&
+        data.amountInr is number && data.amountInr >= 0 &&
+        data.method is string && data.method.size() >= 1 && data.method.size() <= 80 &&
+        data.status in ['captured', 'failed', 'refunded'] &&
+        (!('failureReason' in data) || (data.failureReason is string && data.failureReason.size() <= 300)) &&
+        data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 40;
+    }
+
+    function isValidAdminCoupon(data, couponId) {
+      return data.keys().hasAll(['id', 'code', 'discountPercent', 'maxUses', 'usedCount', 'validUntil', 'active']) &&
+        data.keys().hasOnly(['id', 'code', 'discountPercent', 'maxUses', 'usedCount', 'validUntil', 'active']) &&
+        isValidId(data.id) &&
+        data.id == couponId &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 32 &&
+        data.discountPercent is int && data.discountPercent >= 1 && data.discountPercent <= 100 &&
+        data.maxUses is int && data.maxUses >= 1 && data.maxUses <= 100000 &&
+        data.usedCount is int && data.usedCount >= 0 && data.usedCount <= 100000 &&
+        data.validUntil is string && data.validUntil.size() >= 1 && data.validUntil.size() <= 40 &&
+        data.active is bool;
+    }
+
+    function isValidAdminSupportTicket(data, ticketId) {
+      return data.keys().hasAll(['id', 'category', 'studioName', 'subject', 'priority', 'status', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'category', 'studioName', 'eventSlug', 'reporterContact',
+          'photoRef', 'subject', 'priority', 'status', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == ticketId &&
+        data.category in ['support', 'wrong_photo', 'takedown'] &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 160 &&
+        (!('eventSlug' in data) || (data.eventSlug is string && data.eventSlug.size() <= 120)) &&
+        (!('reporterContact' in data) || (data.reporterContact is string && data.reporterContact.size() <= 120)) &&
+        (!('photoRef' in data) || (data.photoRef is string && data.photoRef.size() <= 160)) &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 300 &&
+        data.priority in ['normal', 'high'] &&
+        data.status in ['open', 'investigating', 'resolved', 'removed'] &&
+        data.updatedAt is string && data.updatedAt.size() >= 1 && data.updatedAt.size() <= 40;
+    }
+
+    function isValidAdminComplianceLog(data, logId) {
+      return data.keys().hasAll(['id', 'kind', 'eventTitle', 'action', 'scheduledDate', 'status']) &&
+        data.keys().hasOnly(['id', 'kind', 'eventTitle', 'subjectContact', 'actorEmail', 'action', 'scheduledDate', 'status']) &&
+        isValidId(data.id) &&
+        data.id == logId &&
+        data.kind in ['deletion_request', 'audit', 'purge_schedule'] &&
+        data.eventTitle is string && data.eventTitle.size() >= 1 && data.eventTitle.size() <= 160 &&
+        (!('subjectContact' in data) || (data.subjectContact is string && data.subjectContact.size() <= 120)) &&
+        (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 200)) &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 300 &&
+        data.scheduledDate is string && data.scheduledDate.size() >= 1 && data.scheduledDate.size() <= 40 &&
+        data.status in ['pending', 'scheduled', 'completed'];
+    }
+
+    function isValidPlatformConfig(data, configId) {
+      return data.keys().hasAll(['id', 'gstRate', 'defaultRetentionDays', 'featureFlags', 'planCatalog', 'templates', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'gstRate', 'defaultRetentionDays', 'featureFlags', 'planCatalog', 'templates', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.id == configId &&
+        data.gstRate is number && data.gstRate >= 0 && data.gstRate <= 40 &&
+        data.defaultRetentionDays is int && data.defaultRetentionDays >= 7 && data.defaultRetentionDays <= 3650 &&
+        data.featureFlags is map &&
+        data.featureFlags.keys().hasAll(['aiSelfieSearch', 'whatsappOtpLive', 'rawUpsellCheckout', 'publicPortfolios', 'autoDpdpPurge']) &&
+        data.featureFlags.keys().hasOnly(['aiSelfieSearch', 'whatsappOtpLive', 'rawUpsellCheckout', 'publicPortfolios', 'autoDpdpPurge']) &&
+        data.planCatalog is list && data.planCatalog.size() >= 1 && data.planCatalog.size() <= 10 &&
+        data.planCatalog[0] is map &&
+        data.templates is map &&
+        data.templates.keys().hasAll(['guestConsentText', 'whatsappOtpTemplate', 'takedownConfirmationText']) &&
+        data.templates.keys().hasOnly(['guestConsentText', 'whatsappOtpTemplate', 'takedownConfirmationText']) &&
+        data.updatedAt is string && data.updatedAt.size() >= 1 && data.updatedAt.size() <= 40;
+    }
+
+    // Collections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUser(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().email == request.auth.token.email &&
+        (isAdmin() || (incoming().role == 'photographer' && incoming().plan == 'starter'));
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUser(incoming(), userId) &&
+        incoming().id == existing().id &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'studioName', 'plan', 'city'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdminGrant(incoming(), adminId) &&
+        incoming().grantedAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(eventId) &&
+        isValidEvent(incoming(), eventId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(eventId) &&
+        isValidEvent(incoming(), eventId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isSignedIn() &&
+            existing().ownerId == request.auth.uid &&
+            existing().status != 'delivered' && (
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'title', 'slug', 'coupleNames', 'city', 'date',
+                'clientName', 'clientPhone', 'clientEmail',
+                'coverUrl', 'driveFolderId', 'driveLink',
+                'watermark', 'albumLimit', 'extraPhotoPrice', 'paymentSchedule',
+                'paymentLocked', 'totalAmount', 'paidAmount', 'faceDeleteDate',
+                'guestConsentText', 'selectionLocked', 'selectionDeadline',
+                'rawUnlocked', 'contractSigned', 'contractSignedAt',
+                'photoCount', 'lastSyncedAt'
+              ]) ||
+              incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            )
+          ) || (
+            existing().status in ['live', 'delivered'] && (
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['selectionLocked']) &&
+                incoming().selectionLocked == true &&
+                (!('selectionLocked' in existing()) || existing().selectionLocked == false)
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'paymentLocked', 'watermark']) &&
+                incoming().paymentLocked == false &&
+                incoming().watermark == false &&
+                (!('totalAmount' in existing()) || incoming().paidAmount >= existing().totalAmount)
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['rawUnlocked']) &&
+                incoming().rawUnlocked == true
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['contractSigned', 'contractSignedAt', 'paidAmount']) &&
+                incoming().contractSigned == true &&
+                (!('paidAmount' in existing()) || incoming().paidAmount >= existing().paidAmount)
+              )
+            )
+          )
+        );
+      allow delete: if isValidId(eventId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /publicEvents/{slugId} {
+      allow get: if isValidId(slugId) && (
+        existing().status in ['live', 'delivered'] ||
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(slugId) &&
+        isValidPublicEvent(incoming(), slugId) &&
+        incoming().ownerId == request.auth.uid &&
+        eventExists(incoming().eventId) &&
+        isEventOwner(incoming().eventId);
+      allow update: if isValidId(slugId) &&
+        isValidPublicEvent(incoming(), slugId) &&
+        incoming().id == existing().id &&
+        incoming().eventId == existing().eventId &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            isSignedIn() &&
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'coupleNames', 'studioName', 'photographerWhatsapp',
+              'city', 'date', 'coverUrl', 'status', 'paymentLocked',
+              'watermark', 'faceDeleteDate', 'guestConsentText', 'albumLimit',
+              'extraPhotoPrice', 'totalAmount', 'paidAmount', 'selectionLocked',
+              'selectionDeadline', 'rawUnlocked', 'contractSigned',
+              'contractSignedAt', 'photoCount'
+            ])
+          ) || (
+            existing().status in ['live', 'delivered'] && (
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['selectionLocked']) &&
+                incoming().selectionLocked == true &&
+                (!('selectionLocked' in existing()) || existing().selectionLocked == false)
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'paymentLocked', 'watermark']) &&
+                incoming().paymentLocked == false &&
+                incoming().watermark == false
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['rawUnlocked']) &&
+                incoming().rawUnlocked == true
+              ) ||
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['contractSigned', 'contractSignedAt', 'paidAmount']) &&
+                incoming().contractSigned == true
+              )
+            )
+          )
+        );
+      allow delete: if isValidId(slugId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /photos/{photoId} {
+      allow get: if isValidId(photoId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isClientAccessibleEvent(existing().eventId)
+      );
+      allow list: if isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isClientAccessibleEvent(existing().eventId);
+      allow create: if isSignedIn() &&
+        isValidId(photoId) &&
+        isValidPhoto(incoming(), photoId) &&
+        incoming().ownerId == request.auth.uid &&
+        eventExists(incoming().eventId) &&
+        isEventOwner(incoming().eventId);
+      allow update: if isSignedIn() &&
+        isValidId(photoId) &&
+        isValidPhoto(incoming(), photoId) &&
+        incoming().id == existing().id &&
+        incoming().eventId == existing().eventId &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['faceCount', 'blurFlag', 'thumbUrl', 'previewUrl', 'name', 'mimeType'])
+          )
+        );
+      allow delete: if isValidId(photoId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /faces/{faceId} {
+      allow get: if isValidId(faceId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isEventPublic(existing().eventId)
+      );
+      allow list: if isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isEventPublic(existing().eventId);
+      allow create: if isSignedIn() &&
+        isValidId(faceId) &&
+        isValidFace(incoming(), faceId) &&
+        incoming().ownerId == request.auth.uid &&
+        eventExists(incoming().eventId) &&
+        isEventOwner(incoming().eventId);
+      allow update: if false;
+      allow delete: if isValidId(faceId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /clusterLabels/{labelId} {
+      allow get: if isValidId(labelId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(labelId) &&
+        isValidClusterLabel(incoming(), labelId) &&
+        incoming().ownerId == request.auth.uid &&
+        eventExists(incoming().eventId) &&
+        isEventOwner(incoming().eventId);
+      allow update: if isSignedIn() &&
+        isValidId(labelId) &&
+        isValidClusterLabel(incoming(), labelId) &&
+        incoming().id == existing().id &&
+        incoming().eventId == existing().eventId &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().anchorFaceId == existing().anchorFaceId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['label', 'mergedIntoAnchorId'])
+          )
+        );
+      allow delete: if isValidId(labelId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /guestSearches/{searchId} {
+      allow get: if isValidId(searchId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(searchId) &&
+        isValidGuestSearch(incoming(), searchId) &&
+        incoming().consent == true &&
+        incoming().createdAt == request.time &&
+        eventExists(incoming().eventId) &&
+        get(/databases/$(database)/documents/events/$(incoming().eventId)).data.ownerId == incoming().ownerId &&
+        get(/databases/$(database)/documents/events/$(incoming().eventId)).data.status == 'live';
+      allow update: if false;
+      allow delete: if isValidId(searchId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /guestDownloads/{downloadId} {
+      allow get: if isValidId(downloadId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(downloadId) &&
+        isValidGuestDownload(incoming(), downloadId) &&
+        incoming().createdAt == request.time &&
+        eventExists(incoming().eventId) &&
+        get(/databases/$(database)/documents/events/$(incoming().eventId)).data.ownerId == incoming().ownerId &&
+        get(/databases/$(database)/documents/events/$(incoming().eventId)).data.status == 'live' &&
+        get(/databases/$(database)/documents/events/$(incoming().eventId)).data.paymentLocked == false;
+      allow update: if false;
+      allow delete: if isValidId(downloadId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /selections/{selectionId} {
+      allow get: if isValidId(selectionId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isClientAccessibleEvent(existing().eventId)
+      );
+      allow list: if isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isClientAccessibleEvent(existing().eventId);
+      allow create: if isValidId(selectionId) &&
+        isValidSelection(incoming(), selectionId) &&
+        eventExists(incoming().eventId) && (
+          (
+            isSignedIn() &&
+            incoming().ownerId == request.auth.uid &&
+            isEventOwner(incoming().eventId)
+          ) || (
+            isClientAccessibleEvent(incoming().eventId) &&
+            get(/databases/$(database)/documents/events/$(incoming().eventId)).data.ownerId == incoming().ownerId &&
+            (!('selectionLocked' in get(/databases/$(database)/documents/events/$(incoming().eventId)).data) ||
+              get(/databases/$(database)/documents/events/$(incoming().eventId)).data.selectionLocked == false)
+          )
+        );
+      allow update: if isValidId(selectionId) &&
+        isValidSelection(incoming(), selectionId) &&
+        incoming().id == existing().id &&
+        incoming().eventId == existing().eventId &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().photoId == existing().photoId && (
+          isAdmin() || (
+            isSignedIn() &&
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'comment'])
+          ) || (
+            isClientAccessibleEvent(existing().eventId) &&
+            (!('selectionLocked' in get(/databases/$(database)/documents/events/$(existing().eventId)).data) ||
+              get(/databases/$(database)/documents/events/$(existing().eventId)).data.selectionLocked == false) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'comment'])
+          )
+        );
+      allow delete: if isValidId(selectionId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming(), leadId) && (
+          (isSignedIn() && incoming().ownerId == request.auth.uid) ||
+          (
+            incoming().stage == 'inquiry' &&
+            incoming().source == 'Portfolio Form' &&
+            'portfolioSlug' in incoming() &&
+            isValidId(incoming().portfolioSlug) &&
+            exists(/databases/$(database)/documents/portfolios/$(incoming().portfolioSlug)) &&
+            get(/databases/$(database)/documents/portfolios/$(incoming().portfolioSlug)).data.published == true &&
+            get(/databases/$(database)/documents/portfolios/$(incoming().portfolioSlug)).data.ownerId == incoming().ownerId
+          )
+        );
+      allow update: if isSignedIn() &&
+        isValidId(leadId) &&
+        isValidLead(incoming(), leadId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'phone', 'city', 'eventType', 'budget', 'date', 'source', 'notes', 'stage'
+            ])
+          )
+        );
+      allow delete: if isValidId(leadId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /invoices/{invoiceId} {
+      allow get: if isValidId(invoiceId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(invoiceId) &&
+        isValidInvoice(incoming(), invoiceId) &&
+        incoming().ownerId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        isValidId(invoiceId) &&
+        isValidInvoice(incoming(), invoiceId) &&
+        incoming().id == existing().id &&
+        incoming().eventId == existing().eventId &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'invoiceNumber', 'eventTitle', 'clientName', 'clientPhone', 'date',
+              'items', 'subtotal', 'isGst', 'gst', 'gstin', 'total', 'upiId',
+              'upiMethod', 'notes', 'status'
+            ])
+          )
+        );
+      allow delete: if isValidId(invoiceId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /portfolios/{studioSlug} {
+      allow get: if isValidId(studioSlug) && (
+        existing().published == true ||
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(studioSlug) &&
+        isValidPortfolio(incoming(), studioSlug) &&
+        incoming().ownerId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        isValidId(studioSlug) &&
+        isValidPortfolio(incoming(), studioSlug) &&
+        incoming().id == existing().id &&
+        incoming().studioSlug == existing().studioSlug &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'studioName', 'tagline', 'city', 'whatsapp', 'bio', 'coverUrl',
+              'published', 'featuredEventIds', 'featuredPhotos', 'packages', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(studioSlug) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    match /studioShoots/{shootId} {
+      allow get: if isValidId(shootId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(shootId) &&
+        isValidStudioShoot(incoming(), shootId) &&
+        incoming().ownerId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        isValidId(shootId) &&
+        isValidStudioShoot(incoming(), shootId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'date', 'city', 'shootType', 'notes'])
+          )
+        );
+      allow delete: if isValidId(shootId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+    }
+
+    // Super Admin Governance Collections
+    match /adminPayments/{txId} {
+      allow get: if isValidId(txId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(txId) && isAdmin() && isValidAdminPayment(incoming(), txId);
+      allow update: if isValidId(txId) && isAdmin() && isValidAdminPayment(incoming(), txId) && incoming().id == existing().id;
+      allow delete: if isValidId(txId) && isAdmin();
+    }
+
+    match /adminCoupons/{couponId} {
+      allow get: if isValidId(couponId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(couponId) && isAdmin() && isValidAdminCoupon(incoming(), couponId);
+      allow update: if isValidId(couponId) && isAdmin() && isValidAdminCoupon(incoming(), couponId) && incoming().id == existing().id;
+      allow delete: if isValidId(couponId) && isAdmin();
+    }
+
+    match /adminSupport/{ticketId} {
+      allow get: if isValidId(ticketId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(ticketId) &&
+        isValidAdminSupportTicket(incoming(), ticketId) && (
+          isAdmin() || (
+            incoming().category == 'wrong_photo' &&
+            incoming().status == 'open' &&
+            'eventSlug' in incoming() &&
+            isValidId(incoming().eventSlug) &&
+            exists(/databases/$(database)/documents/publicEvents/$(incoming().eventSlug))
+          )
+        );
+      allow update: if isValidId(ticketId) && isAdmin() && isValidAdminSupportTicket(incoming(), ticketId) && incoming().id == existing().id;
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    match /adminCompliance/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAdminComplianceLog(incoming(), logId);
+      allow update: if isValidId(logId) && isAdmin() && isValidAdminComplianceLog(incoming(), logId) && incoming().id == existing().id;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    match /platformConfig/{configId} {
+      allow get: if isValidId(configId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(configId) && isAdmin() && isValidPlatformConfig(incoming(), configId);
+      allow update: if isValidId(configId) && isAdmin() && isValidPlatformConfig(incoming(), configId) && incoming().id == existing().id;
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+  }
+}
